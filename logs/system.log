@@ -1,0 +1,1102 @@
+2025-12-08 00:04:30 - system - DEBUG - logger.py:42 - setup_logging - PID:26796 - Logging is set up.
+2025-12-08 00:04:43 - system - DEBUG - logger.py:42 - setup_logging - PID:18904 - Logging is set up.
+2025-12-08 00:13:44 - system - DEBUG - logger.py:42 - setup_logging - PID:21316 - Logging is set up.
+2025-12-08 00:13:44 - system - INFO - test_supertrend_backtest.py:382 - run_backtest - PID:21316 - Initializing Zerodha broker...
+2025-12-08 00:13:47 - system - INFO - supertrend_strategy.py:131 - __init__ - PID:21316 - SupertrendStrategy initialized with config: StrategyConfig(atr_period=10, supertrend_factor=3.0, start_date=datetime.datetime(2023, 1, 1, 0, 0), end_date=datetime.datetime(2025, 12, 8, 0, 13, 47, 669522), initial_atr_mult=2.0, trail_atr_mult=1.8, partial_exit_pct=40, take_profit_atr_mult=3.5, breakeven_atr_mult=0.6, breakeven_enabled=True, use_atr_confirm=True, atr_buffer_mult=0.15, use_volume_filter=False, vol_sma_len=20, vol_multiplier=0.5, use_rsi=False, rsi_len=14, rsi_upper=75, use_ema_trend=True, ema_fast=50, ema_slow=200, use_adx=True, adx_len=14, min_adx=18.0, max_drawdown_pct=20.0, drawdown_cooldown_bars=200, initial_capital=20000.0, qty_percent_of_equity=2.0, commission_pct=0.05, slippage=2, symbol='NSE:NIFTY 50', exchange='NFO', lot_size=50)
+2025-12-08 00:13:47 - system - INFO - test_supertrend_backtest.py:256 - fetch_4hour_data - PID:21316 - Fetching historical data for NSE:NIFTY 50 from 2023-01-01 to 2025-12-08
+2025-12-08 00:13:47 - system - INFO - test_supertrend_backtest.py:257 - fetch_4hour_data - PID:21316 - Fetching 1-hour data (will resample to 4-hour timeframe)...
+2025-12-08 00:13:47 - system - ERROR - test_supertrend_backtest.py:352 - fetch_4hour_data - PID:21316 - Error fetching data: 'NoneType' object has no attribute 'instruments'
+Traceback (most recent call last):
+  File "D:\Trading\trading-algo-main\trading-algo-main\strategy\test_supertrend_backtest.py", line 260, in fetch_4hour_data
+    broker.download_instruments()
+  File "D:\Trading\trading-algo-main\trading-algo-main\brokers\core\gateway.py", line 175, in download_instruments
+    self.driver.download_instruments()
+  File "D:\Trading\trading-algo-main\trading-algo-main\brokers\integrations\zerodha\driver.py", line 371, in download_instruments
+    df = pd.DataFrame(self._kite.instruments())
+                      ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'instruments'
+2025-12-08 00:13:47 - system - WARNING - test_supertrend_backtest.py:354 - fetch_4hour_data - PID:21316 - Using sample data for demonstration
+2025-12-08 00:13:47 - system - INFO - test_supertrend_backtest.py:435 - run_backtest - PID:21316 - 
+====================================================================================================
+2025-12-08 00:13:47 - system - INFO - test_supertrend_backtest.py:436 - run_backtest - PID:21316 - STARTING BACKTEST
+2025-12-08 00:13:47 - system - INFO - test_supertrend_backtest.py:437 - run_backtest - PID:21316 - ====================================================================================================
+2025-12-08 00:13:49 - system - INFO - supertrend_strategy.py:447 - enter_long - PID:21316 - ENTRY LONG @ 19899.12, Qty: 50, Bar: 209
+2025-12-08 00:13:49 - system - INFO - supertrend_strategy.py:463 - enter_long - PID:21316 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:13:49 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:21316 - ENTRY @ 19899.12 | Bar: 209 | 2023-02-04 20:00:00 | Qty: 50 | Reason: Supertrend Flip + Filters
+2025-12-08 00:13:49 - system - INFO - supertrend_strategy.py:514 - exit_full - PID:21316 - FULL EXIT (TrailStop) @ 20002.22, Qty: 50, PnL: 5155.36, Equity: 25152.78
+2025-12-08 00:13:49 - system - INFO - supertrend_strategy.py:530 - exit_full - PID:21316 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:13:49 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:21316 - EXIT @ 20002.22 | Bar: 218 | 2023-02-06 08:00:00 | Qty: 50 | Reason: TrailStop | PnL: Rs5155.36 (0.52%)
+2025-12-08 00:13:49 - system - INFO - supertrend_strategy.py:447 - enter_long - PID:21316 - ENTRY LONG @ 21036.57, Qty: 50, Bar: 1000
+2025-12-08 00:13:49 - system - INFO - supertrend_strategy.py:463 - enter_long - PID:21316 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:13:49 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:21316 - ENTRY @ 21036.57 | Bar: 1000 | 2023-06-16 16:00:00 | Qty: 50 | Reason: Supertrend Flip + Filters
+2025-12-08 00:13:49 - system - INFO - supertrend_strategy.py:514 - exit_full - PID:21316 - FULL EXIT (TrailStop) @ 21036.57, Qty: 50, PnL: 0.00, Equity: 25152.78
+2025-12-08 00:13:49 - system - INFO - supertrend_strategy.py:530 - exit_full - PID:21316 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:13:49 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:21316 - EXIT @ 21036.57 | Bar: 1003 | 2023-06-17 04:00:00 | Qty: 50 | Reason: TrailStop | PnL: Rs0.00 (0.00%)
+2025-12-08 00:13:49 - system - INFO - supertrend_strategy.py:447 - enter_long - PID:21316 - ENTRY LONG @ 21687.86, Qty: 50, Bar: 1045
+2025-12-08 00:13:49 - system - INFO - supertrend_strategy.py:463 - enter_long - PID:21316 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:13:49 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:21316 - ENTRY @ 21687.86 | Bar: 1045 | 2023-06-24 04:00:00 | Qty: 50 | Reason: Supertrend Flip + Filters
+2025-12-08 00:13:49 - system - INFO - supertrend_strategy.py:514 - exit_full - PID:21316 - FULL EXIT (TrailStop) @ 21687.86, Qty: 50, PnL: 0.00, Equity: 25152.78
+2025-12-08 00:13:49 - system - INFO - supertrend_strategy.py:530 - exit_full - PID:21316 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:13:49 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:21316 - EXIT @ 21687.86 | Bar: 1047 | 2023-06-24 12:00:00 | Qty: 50 | Reason: TrailStop | PnL: Rs0.00 (0.00%)
+2025-12-08 00:13:49 - system - INFO - supertrend_strategy.py:447 - enter_long - PID:21316 - ENTRY LONG @ 22345.96, Qty: 50, Bar: 1157
+2025-12-08 00:13:49 - system - INFO - supertrend_strategy.py:463 - enter_long - PID:21316 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:13:49 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:21316 - ENTRY @ 22345.96 | Bar: 1157 | 2023-07-12 20:00:00 | Qty: 50 | Reason: Supertrend Flip + Filters
+2025-12-08 00:13:49 - system - INFO - supertrend_strategy.py:514 - exit_full - PID:21316 - FULL EXIT (TrailStop) @ 22345.96, Qty: 50, PnL: 0.00, Equity: 25152.78
+2025-12-08 00:13:49 - system - INFO - supertrend_strategy.py:530 - exit_full - PID:21316 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:13:49 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:21316 - EXIT @ 22345.96 | Bar: 1160 | 2023-07-13 08:00:00 | Qty: 50 | Reason: TrailStop | PnL: Rs0.00 (0.00%)
+2025-12-08 00:13:49 - system - INFO - supertrend_strategy.py:447 - enter_long - PID:21316 - ENTRY LONG @ 22596.63, Qty: 50, Bar: 1333
+2025-12-08 00:13:49 - system - INFO - supertrend_strategy.py:463 - enter_long - PID:21316 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:13:49 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:21316 - ENTRY @ 22596.63 | Bar: 1333 | 2023-08-11 04:00:00 | Qty: 50 | Reason: Supertrend Flip + Filters
+2025-12-08 00:13:49 - system - INFO - supertrend_strategy.py:514 - exit_full - PID:21316 - FULL EXIT (TrailStop) @ 22596.63, Qty: 50, PnL: 0.00, Equity: 25152.78
+2025-12-08 00:13:49 - system - INFO - supertrend_strategy.py:530 - exit_full - PID:21316 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:13:49 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:21316 - EXIT @ 22596.63 | Bar: 1334 | 2023-08-11 08:00:00 | Qty: 50 | Reason: TrailStop | PnL: Rs0.00 (0.00%)
+2025-12-08 00:13:49 - system - INFO - supertrend_strategy.py:447 - enter_long - PID:21316 - ENTRY LONG @ 23782.31, Qty: 50, Bar: 1520
+2025-12-08 00:13:49 - system - INFO - supertrend_strategy.py:463 - enter_long - PID:21316 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:13:49 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:21316 - ENTRY @ 23782.31 | Bar: 1520 | 2023-09-11 08:00:00 | Qty: 50 | Reason: Supertrend Flip + Filters
+2025-12-08 00:13:49 - system - INFO - supertrend_strategy.py:514 - exit_full - PID:21316 - FULL EXIT (TrailStop) @ 23782.31, Qty: 50, PnL: 0.00, Equity: 25152.78
+2025-12-08 00:13:49 - system - INFO - supertrend_strategy.py:530 - exit_full - PID:21316 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:13:49 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:21316 - EXIT @ 23782.31 | Bar: 1523 | 2023-09-11 20:00:00 | Qty: 50 | Reason: TrailStop | PnL: Rs0.00 (0.00%)
+2025-12-08 00:13:49 - system - INFO - supertrend_strategy.py:447 - enter_long - PID:21316 - ENTRY LONG @ 23287.57, Qty: 50, Bar: 1615
+2025-12-08 00:13:49 - system - INFO - supertrend_strategy.py:463 - enter_long - PID:21316 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:13:49 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:21316 - ENTRY @ 23287.57 | Bar: 1615 | 2023-09-27 04:00:00 | Qty: 50 | Reason: Supertrend Flip + Filters
+2025-12-08 00:13:49 - system - INFO - supertrend_strategy.py:514 - exit_full - PID:21316 - FULL EXIT (TrailStop) @ 23287.57, Qty: 50, PnL: 0.00, Equity: 25152.78
+2025-12-08 00:13:49 - system - INFO - supertrend_strategy.py:530 - exit_full - PID:21316 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:13:49 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:21316 - EXIT @ 23287.57 | Bar: 1616 | 2023-09-27 08:00:00 | Qty: 50 | Reason: TrailStop | PnL: Rs0.00 (0.00%)
+2025-12-08 00:13:49 - system - INFO - supertrend_strategy.py:447 - enter_long - PID:21316 - ENTRY LONG @ 23965.11, Qty: 50, Bar: 1677
+2025-12-08 00:13:49 - system - INFO - supertrend_strategy.py:463 - enter_long - PID:21316 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:13:49 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:21316 - ENTRY @ 23965.11 | Bar: 1677 | 2023-10-07 12:00:00 | Qty: 50 | Reason: Supertrend Flip + Filters
+2025-12-08 00:13:49 - system - INFO - supertrend_strategy.py:514 - exit_full - PID:21316 - FULL EXIT (TrailStop) @ 23965.11, Qty: 50, PnL: 0.00, Equity: 25152.78
+2025-12-08 00:13:49 - system - INFO - supertrend_strategy.py:530 - exit_full - PID:21316 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:13:49 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:21316 - EXIT @ 23965.11 | Bar: 1681 | 2023-10-08 04:00:00 | Qty: 50 | Reason: TrailStop | PnL: Rs0.00 (0.00%)
+2025-12-08 00:13:49 - system - INFO - supertrend_strategy.py:447 - enter_long - PID:21316 - ENTRY LONG @ 24425.75, Qty: 50, Bar: 1746
+2025-12-08 00:13:49 - system - INFO - supertrend_strategy.py:463 - enter_long - PID:21316 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:13:49 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:21316 - ENTRY @ 24425.75 | Bar: 1746 | 2023-10-19 00:00:00 | Qty: 50 | Reason: Supertrend Flip + Filters
+2025-12-08 00:13:49 - system - INFO - supertrend_strategy.py:514 - exit_full - PID:21316 - FULL EXIT (TrailStop) @ 24425.75, Qty: 50, PnL: 0.00, Equity: 25152.78
+2025-12-08 00:13:49 - system - INFO - supertrend_strategy.py:530 - exit_full - PID:21316 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:13:49 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:21316 - EXIT @ 24425.75 | Bar: 1750 | 2023-10-19 16:00:00 | Qty: 50 | Reason: TrailStop | PnL: Rs0.00 (0.00%)
+2025-12-08 00:13:50 - system - INFO - supertrend_strategy.py:447 - enter_long - PID:21316 - ENTRY LONG @ 24566.20, Qty: 50, Bar: 1759
+2025-12-08 00:13:50 - system - INFO - supertrend_strategy.py:463 - enter_long - PID:21316 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:13:50 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:21316 - ENTRY @ 24566.20 | Bar: 1759 | 2023-10-21 04:00:00 | Qty: 50 | Reason: Supertrend Flip + Filters
+2025-12-08 00:13:50 - system - INFO - supertrend_strategy.py:514 - exit_full - PID:21316 - FULL EXIT (TrailStop) @ 24587.02, Qty: 50, PnL: 1040.92, Equity: 26193.18
+2025-12-08 00:13:50 - system - INFO - supertrend_strategy.py:530 - exit_full - PID:21316 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:13:50 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:21316 - EXIT @ 24587.02 | Bar: 1764 | 2023-10-22 00:00:00 | Qty: 50 | Reason: TrailStop | PnL: Rs1040.92 (0.08%)
+2025-12-08 00:13:50 - system - INFO - supertrend_strategy.py:447 - enter_long - PID:21316 - ENTRY LONG @ 24075.13, Qty: 50, Bar: 1832
+2025-12-08 00:13:50 - system - INFO - supertrend_strategy.py:463 - enter_long - PID:21316 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:13:50 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:21316 - ENTRY @ 24075.13 | Bar: 1832 | 2023-11-02 08:00:00 | Qty: 50 | Reason: Supertrend Flip + Filters
+2025-12-08 00:13:50 - system - INFO - supertrend_strategy.py:514 - exit_full - PID:21316 - FULL EXIT (TrailStop) @ 24075.13, Qty: 50, PnL: 0.00, Equity: 26193.18
+2025-12-08 00:13:50 - system - INFO - supertrend_strategy.py:530 - exit_full - PID:21316 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:13:50 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:21316 - EXIT @ 24075.13 | Bar: 1834 | 2023-11-02 16:00:00 | Qty: 50 | Reason: TrailStop | PnL: Rs0.00 (0.00%)
+2025-12-08 00:13:50 - system - INFO - supertrend_strategy.py:447 - enter_long - PID:21316 - ENTRY LONG @ 24160.98, Qty: 50, Bar: 2034
+2025-12-08 00:13:50 - system - INFO - supertrend_strategy.py:463 - enter_long - PID:21316 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:13:50 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:21316 - ENTRY @ 24160.98 | Bar: 2034 | 2023-12-06 00:00:00 | Qty: 50 | Reason: Supertrend Flip + Filters
+2025-12-08 00:13:50 - system - INFO - supertrend_strategy.py:514 - exit_full - PID:21316 - FULL EXIT (TrailStop) @ 24201.47, Qty: 50, PnL: 2024.77, Equity: 28216.93
+2025-12-08 00:13:50 - system - INFO - supertrend_strategy.py:530 - exit_full - PID:21316 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:13:50 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:21316 - EXIT @ 24201.47 | Bar: 2039 | 2023-12-06 20:00:00 | Qty: 50 | Reason: TrailStop | PnL: Rs2024.77 (0.17%)
+2025-12-08 00:13:50 - system - INFO - supertrend_strategy.py:447 - enter_long - PID:21316 - ENTRY LONG @ 24297.21, Qty: 50, Bar: 2619
+2025-12-08 00:13:50 - system - INFO - supertrend_strategy.py:463 - enter_long - PID:21316 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:13:50 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:21316 - ENTRY @ 24297.21 | Bar: 2619 | 2024-03-12 12:00:00 | Qty: 50 | Reason: Supertrend Flip + Filters
+2025-12-08 00:13:50 - system - INFO - supertrend_strategy.py:485 - exit_partial - PID:21316 - PARTIAL EXIT (TP) @ 24484.81, Qty: 50, Remaining: 0, PnL: 9379.99
+2025-12-08 00:13:50 - system - INFO - supertrend_strategy.py:501 - exit_partial - PID:21316 - Partial exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:13:50 - system - INFO - test_supertrend_backtest.py:80 - add_partial_exit - PID:21316 - PARTIAL EXIT @ 24484.81 | Bar: 2624 | Qty: 50 | PnL: Rs9379.99 (0.77%)
+2025-12-08 00:13:50 - system - INFO - supertrend_strategy.py:514 - exit_full - PID:21316 - FULL EXIT (TrailStop) @ 24467.23, Qty: 0, PnL: 0.00, Equity: 37592.23
+2025-12-08 00:13:50 - system - INFO - supertrend_strategy.py:530 - exit_full - PID:21316 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:13:50 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:21316 - EXIT @ 24467.23 | Bar: 2629 | 2024-03-14 04:00:00 | Qty: 0 | Reason: TrailStop | PnL: Rs0.00 (0.70%)
+2025-12-08 00:13:50 - system - INFO - supertrend_strategy.py:447 - enter_long - PID:21316 - ENTRY LONG @ 24695.26, Qty: 50, Bar: 2655
+2025-12-08 00:13:50 - system - INFO - supertrend_strategy.py:463 - enter_long - PID:21316 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:13:50 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:21316 - ENTRY @ 24695.26 | Bar: 2655 | 2024-03-18 12:00:00 | Qty: 50 | Reason: Supertrend Flip + Filters
+2025-12-08 00:13:50 - system - INFO - supertrend_strategy.py:514 - exit_full - PID:21316 - FULL EXIT (TrailStop) @ 24695.26, Qty: 50, PnL: 0.00, Equity: 37592.23
+2025-12-08 00:13:50 - system - INFO - supertrend_strategy.py:530 - exit_full - PID:21316 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:13:50 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:21316 - EXIT @ 24695.26 | Bar: 2660 | 2024-03-19 08:00:00 | Qty: 50 | Reason: TrailStop | PnL: Rs0.00 (0.00%)
+2025-12-08 00:13:50 - system - INFO - supertrend_strategy.py:447 - enter_long - PID:21316 - ENTRY LONG @ 25496.71, Qty: 50, Bar: 2751
+2025-12-08 00:13:50 - system - INFO - supertrend_strategy.py:463 - enter_long - PID:21316 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:13:50 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:21316 - ENTRY @ 25496.71 | Bar: 2751 | 2024-04-03 12:00:00 | Qty: 50 | Reason: Supertrend Flip + Filters
+2025-12-08 00:13:50 - system - INFO - supertrend_strategy.py:514 - exit_full - PID:21316 - FULL EXIT (TrailStop) @ 25437.25, Qty: 50, PnL: -2972.78, Equity: 34620.94
+2025-12-08 00:13:50 - system - INFO - supertrend_strategy.py:530 - exit_full - PID:21316 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:13:50 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:21316 - EXIT @ 25437.25 | Bar: 2755 | 2024-04-04 04:00:00 | Qty: 50 | Reason: TrailStop | PnL: Rs-2972.78 (-0.23%)
+2025-12-08 00:13:50 - system - INFO - supertrend_strategy.py:447 - enter_long - PID:21316 - ENTRY LONG @ 24964.04, Qty: 50, Bar: 2801
+2025-12-08 00:13:50 - system - INFO - supertrend_strategy.py:463 - enter_long - PID:21316 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:13:50 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:21316 - ENTRY @ 24964.04 | Bar: 2801 | 2024-04-11 20:00:00 | Qty: 50 | Reason: Supertrend Flip + Filters
+2025-12-08 00:13:50 - system - INFO - supertrend_strategy.py:514 - exit_full - PID:21316 - FULL EXIT (TrailStop) @ 24964.04, Qty: 50, PnL: 0.00, Equity: 34620.94
+2025-12-08 00:13:50 - system - INFO - supertrend_strategy.py:530 - exit_full - PID:21316 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:13:50 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:21316 - EXIT @ 24964.04 | Bar: 2803 | 2024-04-12 04:00:00 | Qty: 50 | Reason: TrailStop | PnL: Rs0.00 (0.00%)
+2025-12-08 00:13:50 - system - INFO - supertrend_strategy.py:447 - enter_long - PID:21316 - ENTRY LONG @ 24935.25, Qty: 50, Bar: 2814
+2025-12-08 00:13:50 - system - INFO - supertrend_strategy.py:463 - enter_long - PID:21316 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:13:50 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:21316 - ENTRY @ 24935.25 | Bar: 2814 | 2024-04-14 00:00:00 | Qty: 50 | Reason: Supertrend Flip + Filters
+2025-12-08 00:13:50 - system - INFO - supertrend_strategy.py:514 - exit_full - PID:21316 - FULL EXIT (TrailStop) @ 24949.31, Qty: 50, PnL: 703.14, Equity: 35323.74
+2025-12-08 00:13:50 - system - INFO - supertrend_strategy.py:530 - exit_full - PID:21316 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:13:50 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:21316 - EXIT @ 24949.31 | Bar: 2819 | 2024-04-14 20:00:00 | Qty: 50 | Reason: TrailStop | PnL: Rs703.14 (0.06%)
+2025-12-08 00:13:50 - system - INFO - supertrend_strategy.py:447 - enter_long - PID:21316 - ENTRY LONG @ 24159.85, Qty: 50, Bar: 3382
+2025-12-08 00:13:50 - system - INFO - supertrend_strategy.py:463 - enter_long - PID:21316 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:13:50 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:21316 - ENTRY @ 24159.85 | Bar: 3382 | 2024-07-17 16:00:00 | Qty: 50 | Reason: Supertrend Flip + Filters
+2025-12-08 00:13:50 - system - INFO - supertrend_strategy.py:514 - exit_full - PID:21316 - FULL EXIT (TrailStop) @ 24178.35, Qty: 50, PnL: 925.09, Equity: 36248.37
+2025-12-08 00:13:50 - system - INFO - supertrend_strategy.py:530 - exit_full - PID:21316 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:13:50 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:21316 - EXIT @ 24178.35 | Bar: 3390 | 2024-07-19 00:00:00 | Qty: 50 | Reason: TrailStop | PnL: Rs925.09 (0.08%)
+2025-12-08 00:13:50 - system - INFO - supertrend_strategy.py:447 - enter_long - PID:21316 - ENTRY LONG @ 24626.64, Qty: 50, Bar: 3461
+2025-12-08 00:13:50 - system - INFO - supertrend_strategy.py:463 - enter_long - PID:21316 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:13:50 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:21316 - ENTRY @ 24626.64 | Bar: 3461 | 2024-07-30 20:00:00 | Qty: 50 | Reason: Supertrend Flip + Filters
+2025-12-08 00:13:50 - system - INFO - supertrend_strategy.py:514 - exit_full - PID:21316 - FULL EXIT (TrailStop) @ 24626.64, Qty: 50, PnL: 0.00, Equity: 36248.37
+2025-12-08 00:13:50 - system - INFO - supertrend_strategy.py:530 - exit_full - PID:21316 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:13:50 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:21316 - EXIT @ 24626.64 | Bar: 3465 | 2024-07-31 12:00:00 | Qty: 50 | Reason: TrailStop | PnL: Rs0.00 (0.00%)
+2025-12-08 00:13:50 - system - INFO - supertrend_strategy.py:447 - enter_long - PID:21316 - ENTRY LONG @ 24366.36, Qty: 50, Bar: 3496
+2025-12-08 00:13:50 - system - INFO - supertrend_strategy.py:463 - enter_long - PID:21316 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:13:50 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:21316 - ENTRY @ 24366.36 | Bar: 3496 | 2024-08-05 16:00:00 | Qty: 50 | Reason: Supertrend Flip + Filters
+2025-12-08 00:13:50 - system - INFO - supertrend_strategy.py:514 - exit_full - PID:21316 - FULL EXIT (TrailStop) @ 24366.36, Qty: 50, PnL: 0.00, Equity: 36248.37
+2025-12-08 00:13:50 - system - INFO - supertrend_strategy.py:530 - exit_full - PID:21316 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:13:50 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:21316 - EXIT @ 24366.36 | Bar: 3497 | 2024-08-05 20:00:00 | Qty: 50 | Reason: TrailStop | PnL: Rs0.00 (0.00%)
+2025-12-08 00:13:50 - system - INFO - supertrend_strategy.py:447 - enter_long - PID:21316 - ENTRY LONG @ 25457.45, Qty: 50, Bar: 3717
+2025-12-08 00:13:50 - system - INFO - supertrend_strategy.py:463 - enter_long - PID:21316 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:13:50 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:21316 - ENTRY @ 25457.45 | Bar: 3717 | 2024-09-11 12:00:00 | Qty: 50 | Reason: Supertrend Flip + Filters
+2025-12-08 00:13:50 - system - INFO - supertrend_strategy.py:514 - exit_full - PID:21316 - FULL EXIT (TrailStop) @ 25457.45, Qty: 50, PnL: 0.00, Equity: 36248.37
+2025-12-08 00:13:50 - system - INFO - supertrend_strategy.py:530 - exit_full - PID:21316 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:13:50 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:21316 - EXIT @ 25457.45 | Bar: 3722 | 2024-09-12 08:00:00 | Qty: 50 | Reason: TrailStop | PnL: Rs0.00 (0.00%)
+2025-12-08 00:13:50 - system - INFO - supertrend_strategy.py:447 - enter_long - PID:21316 - ENTRY LONG @ 21670.76, Qty: 50, Bar: 5264
+2025-12-08 00:13:50 - system - INFO - supertrend_strategy.py:463 - enter_long - PID:21316 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:13:50 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:21316 - ENTRY @ 21670.76 | Bar: 5264 | 2025-05-27 08:00:00 | Qty: 50 | Reason: Supertrend Flip + Filters
+2025-12-08 00:13:50 - system - INFO - supertrend_strategy.py:514 - exit_full - PID:21316 - FULL EXIT (TrailStop) @ 21670.76, Qty: 50, PnL: 0.00, Equity: 36248.37
+2025-12-08 00:13:50 - system - INFO - supertrend_strategy.py:530 - exit_full - PID:21316 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:13:50 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:21316 - EXIT @ 21670.76 | Bar: 5267 | 2025-05-27 20:00:00 | Qty: 50 | Reason: TrailStop | PnL: Rs0.00 (0.00%)
+2025-12-08 00:13:50 - system - INFO - supertrend_strategy.py:447 - enter_long - PID:21316 - ENTRY LONG @ 19761.23, Qty: 50, Bar: 6082
+2025-12-08 00:13:50 - system - INFO - supertrend_strategy.py:463 - enter_long - PID:21316 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:13:50 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:21316 - ENTRY @ 19761.23 | Bar: 6082 | 2025-10-10 16:00:00 | Qty: 50 | Reason: Supertrend Flip + Filters
+2025-12-08 00:13:50 - system - INFO - supertrend_strategy.py:514 - exit_full - PID:21316 - FULL EXIT (TrailStop) @ 19681.52, Qty: 50, PnL: -3985.61, Equity: 32264.75
+2025-12-08 00:13:50 - system - INFO - supertrend_strategy.py:530 - exit_full - PID:21316 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:13:50 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:21316 - EXIT @ 19681.52 | Bar: 6087 | 2025-10-11 12:00:00 | Qty: 50 | Reason: TrailStop | PnL: Rs-3985.61 (-0.40%)
+2025-12-08 00:13:50 - system - INFO - supertrend_strategy.py:447 - enter_long - PID:21316 - ENTRY LONG @ 19686.76, Qty: 50, Bar: 6106
+2025-12-08 00:13:50 - system - INFO - supertrend_strategy.py:463 - enter_long - PID:21316 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:13:50 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:21316 - ENTRY @ 19686.76 | Bar: 6106 | 2025-10-14 16:00:00 | Qty: 50 | Reason: Supertrend Flip + Filters
+2025-12-08 00:13:50 - system - INFO - supertrend_strategy.py:514 - exit_full - PID:21316 - FULL EXIT (TrailStop) @ 19588.20, Qty: 50, PnL: -4927.96, Equity: 27339.26
+2025-12-08 00:13:50 - system - INFO - supertrend_strategy.py:530 - exit_full - PID:21316 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:13:50 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:21316 - EXIT @ 19588.20 | Bar: 6113 | 2025-10-15 20:00:00 | Qty: 50 | Reason: TrailStop | PnL: Rs-4927.96 (-0.50%)
+2025-12-08 00:13:50 - system - INFO - test_supertrend_backtest.py:457 - run_backtest - PID:21316 - 
+====================================================================================================
+2025-12-08 00:13:50 - system - INFO - test_supertrend_backtest.py:458 - run_backtest - PID:21316 - BACKTEST COMPLETE
+2025-12-08 00:13:50 - system - INFO - test_supertrend_backtest.py:459 - run_backtest - PID:21316 - ====================================================================================================
+2025-12-08 00:13:50 - system - INFO - test_supertrend_backtest.py:211 - export_to_csv - PID:21316 - Trades exported to backtest_trades_4h.csv
+2025-12-08 00:15:26 - system - DEBUG - logger.py:42 - setup_logging - PID:18468 - Logging is set up.
+2025-12-08 00:15:27 - system - INFO - supertrend_strategy.py:131 - __init__ - PID:18468 - SupertrendStrategy initialized with config: StrategyConfig(atr_period=10, supertrend_factor=3.0, start_date=datetime.datetime(2018, 1, 1, 0, 0), end_date=datetime.datetime(2069, 12, 31, 23, 59, 59), initial_atr_mult=2.0, trail_atr_mult=1.8, partial_exit_pct=40, take_profit_atr_mult=3.5, breakeven_atr_mult=0.6, breakeven_enabled=True, use_atr_confirm=True, atr_buffer_mult=0.15, use_volume_filter=False, vol_sma_len=20, vol_multiplier=0.5, use_rsi=False, rsi_len=14, rsi_upper=75, use_ema_trend=True, ema_fast=50, ema_slow=200, use_adx=True, adx_len=14, min_adx=18.0, max_drawdown_pct=20.0, drawdown_cooldown_bars=200, initial_capital=20000.0, qty_percent_of_equity=2.0, commission_pct=0.05, slippage=2, symbol='NSE:NIFTY 50', exchange='NFO', lot_size=50)
+2025-12-08 00:15:27 - system - INFO - supertrend_strategy.py:694 - main - PID:18468 - Fetching historical data from 2024-12-08 to 2025-12-08
+2025-12-08 00:15:27 - system - ERROR - supertrend_strategy.py:730 - main - PID:18468 - Error running strategy: 'NoneType' object has no attribute 'instruments'
+Traceback (most recent call last):
+  File "D:\Trading\trading-algo-main\trading-algo-main\strategy\supertrend_strategy.py", line 697, in main
+    broker.download_instruments()
+  File "D:\Trading\trading-algo-main\trading-algo-main\brokers\core\gateway.py", line 175, in download_instruments
+    self.driver.download_instruments()
+  File "D:\Trading\trading-algo-main\trading-algo-main\brokers\integrations\zerodha\driver.py", line 371, in download_instruments
+    df = pd.DataFrame(self._kite.instruments())
+                      ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'instruments'
+2025-12-08 00:22:59 - system - DEBUG - logger.py:42 - setup_logging - PID:1952 - Logging is set up.
+2025-12-08 00:23:00 - system - INFO - supertrend_strategy.py:131 - __init__ - PID:1952 - SupertrendStrategy initialized with config: StrategyConfig(atr_period=10, supertrend_factor=3.0, start_date=datetime.datetime(2018, 1, 1, 0, 0), end_date=datetime.datetime(2069, 12, 31, 23, 59, 59), initial_atr_mult=2.0, trail_atr_mult=1.8, partial_exit_pct=40, take_profit_atr_mult=3.5, breakeven_atr_mult=0.6, breakeven_enabled=True, use_atr_confirm=True, atr_buffer_mult=0.15, use_volume_filter=False, vol_sma_len=20, vol_multiplier=0.5, use_rsi=False, rsi_len=14, rsi_upper=75, use_ema_trend=True, ema_fast=50, ema_slow=200, use_adx=True, adx_len=14, min_adx=18.0, max_drawdown_pct=20.0, drawdown_cooldown_bars=200, initial_capital=20000.0, qty_percent_of_equity=2.0, commission_pct=0.05, slippage=2, symbol='NSE:NIFTY 50', exchange='NFO', lot_size=50)
+2025-12-08 00:23:00 - system - INFO - supertrend_strategy.py:694 - main - PID:1952 - Fetching historical data from 2024-12-08 to 2025-12-08
+2025-12-08 00:23:00 - system - ERROR - supertrend_strategy.py:730 - main - PID:1952 - Error running strategy: 'NoneType' object has no attribute 'instruments'
+Traceback (most recent call last):
+  File "D:\Trading\trading-algo-main\trading-algo-main\strategy\supertrend_strategy.py", line 697, in main
+    broker.download_instruments()
+  File "D:\Trading\trading-algo-main\trading-algo-main\brokers\core\gateway.py", line 175, in download_instruments
+    self.driver.download_instruments()
+  File "D:\Trading\trading-algo-main\trading-algo-main\brokers\integrations\zerodha\driver.py", line 371, in download_instruments
+    df = pd.DataFrame(self._kite.instruments())
+                      ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'instruments'
+2025-12-08 00:29:27 - system - DEBUG - logger.py:42 - setup_logging - PID:17928 - Logging is set up.
+2025-12-08 00:29:29 - system - INFO - supertrend_strategy.py:131 - __init__ - PID:17928 - SupertrendStrategy initialized with config: StrategyConfig(atr_period=10, supertrend_factor=3.0, start_date=datetime.datetime(2018, 1, 1, 0, 0), end_date=datetime.datetime(2069, 12, 31, 23, 59, 59), initial_atr_mult=2.0, trail_atr_mult=1.8, partial_exit_pct=40, take_profit_atr_mult=3.5, breakeven_atr_mult=0.6, breakeven_enabled=True, use_atr_confirm=True, atr_buffer_mult=0.15, use_volume_filter=False, vol_sma_len=20, vol_multiplier=0.5, use_rsi=False, rsi_len=14, rsi_upper=75, use_ema_trend=True, ema_fast=50, ema_slow=200, use_adx=True, adx_len=14, min_adx=18.0, max_drawdown_pct=20.0, drawdown_cooldown_bars=200, initial_capital=20000.0, qty_percent_of_equity=2.0, commission_pct=0.05, slippage=2, symbol='NSE:NIFTY 50', exchange='NFO', lot_size=50)
+2025-12-08 00:29:29 - system - INFO - supertrend_strategy.py:694 - main - PID:17928 - Fetching historical data from 2024-12-08 to 2025-12-08
+2025-12-08 00:29:29 - system - WARNING - supertrend_strategy.py:701 - main - PID:17928 - Broker authentication failed: 'NoneType' object has no attribute 'instruments'
+2025-12-08 00:29:29 - system - WARNING - supertrend_strategy.py:702 - main - PID:17928 - This is expected if .env file is not configured with Zerodha credentials
+2025-12-08 00:29:29 - system - WARNING - supertrend_strategy.py:703 - main - PID:17928 - For testing, please use: python strategy/test_supertrend_backtest.py
+2025-12-08 00:29:29 - system - WARNING - supertrend_strategy.py:704 - main - PID:17928 - Or configure your .env file with valid Zerodha API credentials
+2025-12-08 00:30:20 - system - DEBUG - logger.py:42 - setup_logging - PID:16712 - Logging is set up.
+2025-12-08 00:30:20 - system - INFO - test_supertrend_backtest.py:382 - run_backtest - PID:16712 - Initializing Zerodha broker...
+2025-12-08 00:30:22 - system - INFO - supertrend_strategy.py:131 - __init__ - PID:16712 - SupertrendStrategy initialized with config: StrategyConfig(atr_period=10, supertrend_factor=3.0, start_date=datetime.datetime(2023, 1, 1, 0, 0), end_date=datetime.datetime(2025, 12, 8, 0, 30, 22, 86212), initial_atr_mult=2.0, trail_atr_mult=1.8, partial_exit_pct=40, take_profit_atr_mult=3.5, breakeven_atr_mult=0.6, breakeven_enabled=True, use_atr_confirm=True, atr_buffer_mult=0.15, use_volume_filter=False, vol_sma_len=20, vol_multiplier=0.5, use_rsi=False, rsi_len=14, rsi_upper=75, use_ema_trend=True, ema_fast=50, ema_slow=200, use_adx=True, adx_len=14, min_adx=18.0, max_drawdown_pct=20.0, drawdown_cooldown_bars=200, initial_capital=20000.0, qty_percent_of_equity=2.0, commission_pct=0.05, slippage=2, symbol='NSE:NIFTY 50', exchange='NFO', lot_size=50)
+2025-12-08 00:30:22 - system - INFO - test_supertrend_backtest.py:256 - fetch_4hour_data - PID:16712 - Fetching historical data for NSE:NIFTY 50 from 2023-01-01 to 2025-12-08
+2025-12-08 00:30:22 - system - INFO - test_supertrend_backtest.py:257 - fetch_4hour_data - PID:16712 - Fetching 1-hour data (will resample to 4-hour timeframe)...
+2025-12-08 00:30:22 - system - ERROR - test_supertrend_backtest.py:352 - fetch_4hour_data - PID:16712 - Error fetching data: 'NoneType' object has no attribute 'instruments'
+Traceback (most recent call last):
+  File "D:\Trading\trading-algo-main\trading-algo-main\strategy\test_supertrend_backtest.py", line 260, in fetch_4hour_data
+    broker.download_instruments()
+  File "D:\Trading\trading-algo-main\trading-algo-main\brokers\core\gateway.py", line 175, in download_instruments
+    self.driver.download_instruments()
+  File "D:\Trading\trading-algo-main\trading-algo-main\brokers\integrations\zerodha\driver.py", line 371, in download_instruments
+    df = pd.DataFrame(self._kite.instruments())
+                      ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'instruments'
+2025-12-08 00:30:22 - system - WARNING - test_supertrend_backtest.py:354 - fetch_4hour_data - PID:16712 - Using sample data for demonstration
+2025-12-08 00:30:22 - system - INFO - test_supertrend_backtest.py:435 - run_backtest - PID:16712 - 
+====================================================================================================
+2025-12-08 00:30:22 - system - INFO - test_supertrend_backtest.py:436 - run_backtest - PID:16712 - STARTING BACKTEST
+2025-12-08 00:30:22 - system - INFO - test_supertrend_backtest.py:437 - run_backtest - PID:16712 - ====================================================================================================
+2025-12-08 00:30:23 - system - INFO - supertrend_strategy.py:447 - enter_long - PID:16712 - ENTRY LONG @ 19899.12, Qty: 50, Bar: 209
+2025-12-08 00:30:23 - system - INFO - supertrend_strategy.py:463 - enter_long - PID:16712 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:30:23 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:16712 - ENTRY @ 19899.12 | Bar: 209 | 2023-02-04 20:00:00 | Qty: 50 | Reason: Supertrend Flip + Filters
+2025-12-08 00:30:23 - system - INFO - supertrend_strategy.py:514 - exit_full - PID:16712 - FULL EXIT (TrailStop) @ 20002.22, Qty: 50, PnL: 5155.36, Equity: 25152.78
+2025-12-08 00:30:23 - system - INFO - supertrend_strategy.py:530 - exit_full - PID:16712 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:30:23 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:16712 - EXIT @ 20002.22 | Bar: 218 | 2023-02-06 08:00:00 | Qty: 50 | Reason: TrailStop | PnL: Rs5155.36 (0.52%)
+2025-12-08 00:30:23 - system - INFO - supertrend_strategy.py:447 - enter_long - PID:16712 - ENTRY LONG @ 21036.57, Qty: 50, Bar: 1000
+2025-12-08 00:30:23 - system - INFO - supertrend_strategy.py:463 - enter_long - PID:16712 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:30:23 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:16712 - ENTRY @ 21036.57 | Bar: 1000 | 2023-06-16 16:00:00 | Qty: 50 | Reason: Supertrend Flip + Filters
+2025-12-08 00:30:23 - system - INFO - supertrend_strategy.py:514 - exit_full - PID:16712 - FULL EXIT (TrailStop) @ 21036.57, Qty: 50, PnL: 0.00, Equity: 25152.78
+2025-12-08 00:30:23 - system - INFO - supertrend_strategy.py:530 - exit_full - PID:16712 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:30:23 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:16712 - EXIT @ 21036.57 | Bar: 1003 | 2023-06-17 04:00:00 | Qty: 50 | Reason: TrailStop | PnL: Rs0.00 (0.00%)
+2025-12-08 00:30:23 - system - INFO - supertrend_strategy.py:447 - enter_long - PID:16712 - ENTRY LONG @ 21687.86, Qty: 50, Bar: 1045
+2025-12-08 00:30:23 - system - INFO - supertrend_strategy.py:463 - enter_long - PID:16712 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:30:23 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:16712 - ENTRY @ 21687.86 | Bar: 1045 | 2023-06-24 04:00:00 | Qty: 50 | Reason: Supertrend Flip + Filters
+2025-12-08 00:30:23 - system - INFO - supertrend_strategy.py:514 - exit_full - PID:16712 - FULL EXIT (TrailStop) @ 21687.86, Qty: 50, PnL: 0.00, Equity: 25152.78
+2025-12-08 00:30:23 - system - INFO - supertrend_strategy.py:530 - exit_full - PID:16712 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:30:23 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:16712 - EXIT @ 21687.86 | Bar: 1047 | 2023-06-24 12:00:00 | Qty: 50 | Reason: TrailStop | PnL: Rs0.00 (0.00%)
+2025-12-08 00:30:23 - system - INFO - supertrend_strategy.py:447 - enter_long - PID:16712 - ENTRY LONG @ 22345.96, Qty: 50, Bar: 1157
+2025-12-08 00:30:23 - system - INFO - supertrend_strategy.py:463 - enter_long - PID:16712 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:30:23 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:16712 - ENTRY @ 22345.96 | Bar: 1157 | 2023-07-12 20:00:00 | Qty: 50 | Reason: Supertrend Flip + Filters
+2025-12-08 00:30:23 - system - INFO - supertrend_strategy.py:514 - exit_full - PID:16712 - FULL EXIT (TrailStop) @ 22345.96, Qty: 50, PnL: 0.00, Equity: 25152.78
+2025-12-08 00:30:23 - system - INFO - supertrend_strategy.py:530 - exit_full - PID:16712 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:30:23 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:16712 - EXIT @ 22345.96 | Bar: 1160 | 2023-07-13 08:00:00 | Qty: 50 | Reason: TrailStop | PnL: Rs0.00 (0.00%)
+2025-12-08 00:30:23 - system - INFO - supertrend_strategy.py:447 - enter_long - PID:16712 - ENTRY LONG @ 22596.63, Qty: 50, Bar: 1333
+2025-12-08 00:30:23 - system - INFO - supertrend_strategy.py:463 - enter_long - PID:16712 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:30:23 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:16712 - ENTRY @ 22596.63 | Bar: 1333 | 2023-08-11 04:00:00 | Qty: 50 | Reason: Supertrend Flip + Filters
+2025-12-08 00:30:23 - system - INFO - supertrend_strategy.py:514 - exit_full - PID:16712 - FULL EXIT (TrailStop) @ 22596.63, Qty: 50, PnL: 0.00, Equity: 25152.78
+2025-12-08 00:30:23 - system - INFO - supertrend_strategy.py:530 - exit_full - PID:16712 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:30:23 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:16712 - EXIT @ 22596.63 | Bar: 1334 | 2023-08-11 08:00:00 | Qty: 50 | Reason: TrailStop | PnL: Rs0.00 (0.00%)
+2025-12-08 00:30:23 - system - INFO - supertrend_strategy.py:447 - enter_long - PID:16712 - ENTRY LONG @ 23782.31, Qty: 50, Bar: 1520
+2025-12-08 00:30:23 - system - INFO - supertrend_strategy.py:463 - enter_long - PID:16712 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:30:23 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:16712 - ENTRY @ 23782.31 | Bar: 1520 | 2023-09-11 08:00:00 | Qty: 50 | Reason: Supertrend Flip + Filters
+2025-12-08 00:30:23 - system - INFO - supertrend_strategy.py:514 - exit_full - PID:16712 - FULL EXIT (TrailStop) @ 23782.31, Qty: 50, PnL: 0.00, Equity: 25152.78
+2025-12-08 00:30:23 - system - INFO - supertrend_strategy.py:530 - exit_full - PID:16712 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:30:23 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:16712 - EXIT @ 23782.31 | Bar: 1523 | 2023-09-11 20:00:00 | Qty: 50 | Reason: TrailStop | PnL: Rs0.00 (0.00%)
+2025-12-08 00:30:23 - system - INFO - supertrend_strategy.py:447 - enter_long - PID:16712 - ENTRY LONG @ 23287.57, Qty: 50, Bar: 1615
+2025-12-08 00:30:23 - system - INFO - supertrend_strategy.py:463 - enter_long - PID:16712 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:30:23 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:16712 - ENTRY @ 23287.57 | Bar: 1615 | 2023-09-27 04:00:00 | Qty: 50 | Reason: Supertrend Flip + Filters
+2025-12-08 00:30:23 - system - INFO - supertrend_strategy.py:514 - exit_full - PID:16712 - FULL EXIT (TrailStop) @ 23287.57, Qty: 50, PnL: 0.00, Equity: 25152.78
+2025-12-08 00:30:23 - system - INFO - supertrend_strategy.py:530 - exit_full - PID:16712 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:30:23 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:16712 - EXIT @ 23287.57 | Bar: 1616 | 2023-09-27 08:00:00 | Qty: 50 | Reason: TrailStop | PnL: Rs0.00 (0.00%)
+2025-12-08 00:30:23 - system - INFO - supertrend_strategy.py:447 - enter_long - PID:16712 - ENTRY LONG @ 23965.11, Qty: 50, Bar: 1677
+2025-12-08 00:30:23 - system - INFO - supertrend_strategy.py:463 - enter_long - PID:16712 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:30:23 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:16712 - ENTRY @ 23965.11 | Bar: 1677 | 2023-10-07 12:00:00 | Qty: 50 | Reason: Supertrend Flip + Filters
+2025-12-08 00:30:23 - system - INFO - supertrend_strategy.py:514 - exit_full - PID:16712 - FULL EXIT (TrailStop) @ 23965.11, Qty: 50, PnL: 0.00, Equity: 25152.78
+2025-12-08 00:30:23 - system - INFO - supertrend_strategy.py:530 - exit_full - PID:16712 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:30:23 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:16712 - EXIT @ 23965.11 | Bar: 1681 | 2023-10-08 04:00:00 | Qty: 50 | Reason: TrailStop | PnL: Rs0.00 (0.00%)
+2025-12-08 00:30:23 - system - INFO - supertrend_strategy.py:447 - enter_long - PID:16712 - ENTRY LONG @ 24425.75, Qty: 50, Bar: 1746
+2025-12-08 00:30:23 - system - INFO - supertrend_strategy.py:463 - enter_long - PID:16712 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:30:23 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:16712 - ENTRY @ 24425.75 | Bar: 1746 | 2023-10-19 00:00:00 | Qty: 50 | Reason: Supertrend Flip + Filters
+2025-12-08 00:30:23 - system - INFO - supertrend_strategy.py:514 - exit_full - PID:16712 - FULL EXIT (TrailStop) @ 24425.75, Qty: 50, PnL: 0.00, Equity: 25152.78
+2025-12-08 00:30:23 - system - INFO - supertrend_strategy.py:530 - exit_full - PID:16712 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:30:23 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:16712 - EXIT @ 24425.75 | Bar: 1750 | 2023-10-19 16:00:00 | Qty: 50 | Reason: TrailStop | PnL: Rs0.00 (0.00%)
+2025-12-08 00:30:23 - system - INFO - supertrend_strategy.py:447 - enter_long - PID:16712 - ENTRY LONG @ 24566.20, Qty: 50, Bar: 1759
+2025-12-08 00:30:23 - system - INFO - supertrend_strategy.py:463 - enter_long - PID:16712 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:30:23 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:16712 - ENTRY @ 24566.20 | Bar: 1759 | 2023-10-21 04:00:00 | Qty: 50 | Reason: Supertrend Flip + Filters
+2025-12-08 00:30:23 - system - INFO - supertrend_strategy.py:514 - exit_full - PID:16712 - FULL EXIT (TrailStop) @ 24587.02, Qty: 50, PnL: 1040.92, Equity: 26193.18
+2025-12-08 00:30:23 - system - INFO - supertrend_strategy.py:530 - exit_full - PID:16712 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:30:23 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:16712 - EXIT @ 24587.02 | Bar: 1764 | 2023-10-22 00:00:00 | Qty: 50 | Reason: TrailStop | PnL: Rs1040.92 (0.08%)
+2025-12-08 00:30:23 - system - INFO - supertrend_strategy.py:447 - enter_long - PID:16712 - ENTRY LONG @ 24075.13, Qty: 50, Bar: 1832
+2025-12-08 00:30:23 - system - INFO - supertrend_strategy.py:463 - enter_long - PID:16712 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:30:23 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:16712 - ENTRY @ 24075.13 | Bar: 1832 | 2023-11-02 08:00:00 | Qty: 50 | Reason: Supertrend Flip + Filters
+2025-12-08 00:30:23 - system - INFO - supertrend_strategy.py:514 - exit_full - PID:16712 - FULL EXIT (TrailStop) @ 24075.13, Qty: 50, PnL: 0.00, Equity: 26193.18
+2025-12-08 00:30:23 - system - INFO - supertrend_strategy.py:530 - exit_full - PID:16712 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:30:23 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:16712 - EXIT @ 24075.13 | Bar: 1834 | 2023-11-02 16:00:00 | Qty: 50 | Reason: TrailStop | PnL: Rs0.00 (0.00%)
+2025-12-08 00:30:23 - system - INFO - supertrend_strategy.py:447 - enter_long - PID:16712 - ENTRY LONG @ 24160.98, Qty: 50, Bar: 2034
+2025-12-08 00:30:23 - system - INFO - supertrend_strategy.py:463 - enter_long - PID:16712 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:30:23 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:16712 - ENTRY @ 24160.98 | Bar: 2034 | 2023-12-06 00:00:00 | Qty: 50 | Reason: Supertrend Flip + Filters
+2025-12-08 00:30:23 - system - INFO - supertrend_strategy.py:514 - exit_full - PID:16712 - FULL EXIT (TrailStop) @ 24201.47, Qty: 50, PnL: 2024.77, Equity: 28216.93
+2025-12-08 00:30:23 - system - INFO - supertrend_strategy.py:530 - exit_full - PID:16712 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:30:23 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:16712 - EXIT @ 24201.47 | Bar: 2039 | 2023-12-06 20:00:00 | Qty: 50 | Reason: TrailStop | PnL: Rs2024.77 (0.17%)
+2025-12-08 00:30:23 - system - INFO - supertrend_strategy.py:447 - enter_long - PID:16712 - ENTRY LONG @ 24297.21, Qty: 50, Bar: 2619
+2025-12-08 00:30:23 - system - INFO - supertrend_strategy.py:463 - enter_long - PID:16712 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:30:23 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:16712 - ENTRY @ 24297.21 | Bar: 2619 | 2024-03-12 12:00:00 | Qty: 50 | Reason: Supertrend Flip + Filters
+2025-12-08 00:30:23 - system - INFO - supertrend_strategy.py:485 - exit_partial - PID:16712 - PARTIAL EXIT (TP) @ 24484.81, Qty: 50, Remaining: 0, PnL: 9379.99
+2025-12-08 00:30:23 - system - INFO - supertrend_strategy.py:501 - exit_partial - PID:16712 - Partial exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:30:23 - system - INFO - test_supertrend_backtest.py:80 - add_partial_exit - PID:16712 - PARTIAL EXIT @ 24484.81 | Bar: 2624 | Qty: 50 | PnL: Rs9379.99 (0.77%)
+2025-12-08 00:30:23 - system - INFO - supertrend_strategy.py:514 - exit_full - PID:16712 - FULL EXIT (TrailStop) @ 24467.23, Qty: 0, PnL: 0.00, Equity: 37592.23
+2025-12-08 00:30:23 - system - INFO - supertrend_strategy.py:530 - exit_full - PID:16712 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:30:23 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:16712 - EXIT @ 24467.23 | Bar: 2629 | 2024-03-14 04:00:00 | Qty: 0 | Reason: TrailStop | PnL: Rs0.00 (0.70%)
+2025-12-08 00:30:23 - system - INFO - supertrend_strategy.py:447 - enter_long - PID:16712 - ENTRY LONG @ 24695.26, Qty: 50, Bar: 2655
+2025-12-08 00:30:23 - system - INFO - supertrend_strategy.py:463 - enter_long - PID:16712 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:30:23 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:16712 - ENTRY @ 24695.26 | Bar: 2655 | 2024-03-18 12:00:00 | Qty: 50 | Reason: Supertrend Flip + Filters
+2025-12-08 00:30:23 - system - INFO - supertrend_strategy.py:514 - exit_full - PID:16712 - FULL EXIT (TrailStop) @ 24695.26, Qty: 50, PnL: 0.00, Equity: 37592.23
+2025-12-08 00:30:23 - system - INFO - supertrend_strategy.py:530 - exit_full - PID:16712 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:30:23 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:16712 - EXIT @ 24695.26 | Bar: 2660 | 2024-03-19 08:00:00 | Qty: 50 | Reason: TrailStop | PnL: Rs0.00 (0.00%)
+2025-12-08 00:30:23 - system - INFO - supertrend_strategy.py:447 - enter_long - PID:16712 - ENTRY LONG @ 25496.71, Qty: 50, Bar: 2751
+2025-12-08 00:30:23 - system - INFO - supertrend_strategy.py:463 - enter_long - PID:16712 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:30:23 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:16712 - ENTRY @ 25496.71 | Bar: 2751 | 2024-04-03 12:00:00 | Qty: 50 | Reason: Supertrend Flip + Filters
+2025-12-08 00:30:23 - system - INFO - supertrend_strategy.py:514 - exit_full - PID:16712 - FULL EXIT (TrailStop) @ 25437.25, Qty: 50, PnL: -2972.78, Equity: 34620.94
+2025-12-08 00:30:23 - system - INFO - supertrend_strategy.py:530 - exit_full - PID:16712 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:30:23 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:16712 - EXIT @ 25437.25 | Bar: 2755 | 2024-04-04 04:00:00 | Qty: 50 | Reason: TrailStop | PnL: Rs-2972.78 (-0.23%)
+2025-12-08 00:30:23 - system - INFO - supertrend_strategy.py:447 - enter_long - PID:16712 - ENTRY LONG @ 24964.04, Qty: 50, Bar: 2801
+2025-12-08 00:30:23 - system - INFO - supertrend_strategy.py:463 - enter_long - PID:16712 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:30:23 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:16712 - ENTRY @ 24964.04 | Bar: 2801 | 2024-04-11 20:00:00 | Qty: 50 | Reason: Supertrend Flip + Filters
+2025-12-08 00:30:23 - system - INFO - supertrend_strategy.py:514 - exit_full - PID:16712 - FULL EXIT (TrailStop) @ 24964.04, Qty: 50, PnL: 0.00, Equity: 34620.94
+2025-12-08 00:30:23 - system - INFO - supertrend_strategy.py:530 - exit_full - PID:16712 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:30:23 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:16712 - EXIT @ 24964.04 | Bar: 2803 | 2024-04-12 04:00:00 | Qty: 50 | Reason: TrailStop | PnL: Rs0.00 (0.00%)
+2025-12-08 00:30:23 - system - INFO - supertrend_strategy.py:447 - enter_long - PID:16712 - ENTRY LONG @ 24935.25, Qty: 50, Bar: 2814
+2025-12-08 00:30:23 - system - INFO - supertrend_strategy.py:463 - enter_long - PID:16712 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:30:23 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:16712 - ENTRY @ 24935.25 | Bar: 2814 | 2024-04-14 00:00:00 | Qty: 50 | Reason: Supertrend Flip + Filters
+2025-12-08 00:30:23 - system - INFO - supertrend_strategy.py:514 - exit_full - PID:16712 - FULL EXIT (TrailStop) @ 24949.31, Qty: 50, PnL: 703.14, Equity: 35323.74
+2025-12-08 00:30:23 - system - INFO - supertrend_strategy.py:530 - exit_full - PID:16712 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:30:24 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:16712 - EXIT @ 24949.31 | Bar: 2819 | 2024-04-14 20:00:00 | Qty: 50 | Reason: TrailStop | PnL: Rs703.14 (0.06%)
+2025-12-08 00:30:24 - system - INFO - supertrend_strategy.py:447 - enter_long - PID:16712 - ENTRY LONG @ 24159.85, Qty: 50, Bar: 3382
+2025-12-08 00:30:24 - system - INFO - supertrend_strategy.py:463 - enter_long - PID:16712 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:30:24 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:16712 - ENTRY @ 24159.85 | Bar: 3382 | 2024-07-17 16:00:00 | Qty: 50 | Reason: Supertrend Flip + Filters
+2025-12-08 00:30:24 - system - INFO - supertrend_strategy.py:514 - exit_full - PID:16712 - FULL EXIT (TrailStop) @ 24178.35, Qty: 50, PnL: 925.09, Equity: 36248.37
+2025-12-08 00:30:24 - system - INFO - supertrend_strategy.py:530 - exit_full - PID:16712 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:30:24 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:16712 - EXIT @ 24178.35 | Bar: 3390 | 2024-07-19 00:00:00 | Qty: 50 | Reason: TrailStop | PnL: Rs925.09 (0.08%)
+2025-12-08 00:30:24 - system - INFO - supertrend_strategy.py:447 - enter_long - PID:16712 - ENTRY LONG @ 24626.64, Qty: 50, Bar: 3461
+2025-12-08 00:30:24 - system - INFO - supertrend_strategy.py:463 - enter_long - PID:16712 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:30:24 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:16712 - ENTRY @ 24626.64 | Bar: 3461 | 2024-07-30 20:00:00 | Qty: 50 | Reason: Supertrend Flip + Filters
+2025-12-08 00:30:24 - system - INFO - supertrend_strategy.py:514 - exit_full - PID:16712 - FULL EXIT (TrailStop) @ 24626.64, Qty: 50, PnL: 0.00, Equity: 36248.37
+2025-12-08 00:30:24 - system - INFO - supertrend_strategy.py:530 - exit_full - PID:16712 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:30:24 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:16712 - EXIT @ 24626.64 | Bar: 3465 | 2024-07-31 12:00:00 | Qty: 50 | Reason: TrailStop | PnL: Rs0.00 (0.00%)
+2025-12-08 00:30:24 - system - INFO - supertrend_strategy.py:447 - enter_long - PID:16712 - ENTRY LONG @ 24366.36, Qty: 50, Bar: 3496
+2025-12-08 00:30:24 - system - INFO - supertrend_strategy.py:463 - enter_long - PID:16712 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:30:24 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:16712 - ENTRY @ 24366.36 | Bar: 3496 | 2024-08-05 16:00:00 | Qty: 50 | Reason: Supertrend Flip + Filters
+2025-12-08 00:30:24 - system - INFO - supertrend_strategy.py:514 - exit_full - PID:16712 - FULL EXIT (TrailStop) @ 24366.36, Qty: 50, PnL: 0.00, Equity: 36248.37
+2025-12-08 00:30:24 - system - INFO - supertrend_strategy.py:530 - exit_full - PID:16712 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:30:24 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:16712 - EXIT @ 24366.36 | Bar: 3497 | 2024-08-05 20:00:00 | Qty: 50 | Reason: TrailStop | PnL: Rs0.00 (0.00%)
+2025-12-08 00:30:24 - system - INFO - supertrend_strategy.py:447 - enter_long - PID:16712 - ENTRY LONG @ 25457.45, Qty: 50, Bar: 3717
+2025-12-08 00:30:24 - system - INFO - supertrend_strategy.py:463 - enter_long - PID:16712 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:30:24 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:16712 - ENTRY @ 25457.45 | Bar: 3717 | 2024-09-11 12:00:00 | Qty: 50 | Reason: Supertrend Flip + Filters
+2025-12-08 00:30:24 - system - INFO - supertrend_strategy.py:514 - exit_full - PID:16712 - FULL EXIT (TrailStop) @ 25457.45, Qty: 50, PnL: 0.00, Equity: 36248.37
+2025-12-08 00:30:24 - system - INFO - supertrend_strategy.py:530 - exit_full - PID:16712 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:30:24 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:16712 - EXIT @ 25457.45 | Bar: 3722 | 2024-09-12 08:00:00 | Qty: 50 | Reason: TrailStop | PnL: Rs0.00 (0.00%)
+2025-12-08 00:30:24 - system - INFO - supertrend_strategy.py:447 - enter_long - PID:16712 - ENTRY LONG @ 21670.76, Qty: 50, Bar: 5264
+2025-12-08 00:30:24 - system - INFO - supertrend_strategy.py:463 - enter_long - PID:16712 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:30:24 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:16712 - ENTRY @ 21670.76 | Bar: 5264 | 2025-05-27 08:00:00 | Qty: 50 | Reason: Supertrend Flip + Filters
+2025-12-08 00:30:24 - system - INFO - supertrend_strategy.py:514 - exit_full - PID:16712 - FULL EXIT (TrailStop) @ 21670.76, Qty: 50, PnL: 0.00, Equity: 36248.37
+2025-12-08 00:30:24 - system - INFO - supertrend_strategy.py:530 - exit_full - PID:16712 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:30:24 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:16712 - EXIT @ 21670.76 | Bar: 5267 | 2025-05-27 20:00:00 | Qty: 50 | Reason: TrailStop | PnL: Rs0.00 (0.00%)
+2025-12-08 00:30:24 - system - INFO - supertrend_strategy.py:447 - enter_long - PID:16712 - ENTRY LONG @ 19761.23, Qty: 50, Bar: 6082
+2025-12-08 00:30:24 - system - INFO - supertrend_strategy.py:463 - enter_long - PID:16712 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:30:24 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:16712 - ENTRY @ 19761.23 | Bar: 6082 | 2025-10-10 16:00:00 | Qty: 50 | Reason: Supertrend Flip + Filters
+2025-12-08 00:30:24 - system - INFO - supertrend_strategy.py:514 - exit_full - PID:16712 - FULL EXIT (TrailStop) @ 19681.52, Qty: 50, PnL: -3985.61, Equity: 32264.75
+2025-12-08 00:30:24 - system - INFO - supertrend_strategy.py:530 - exit_full - PID:16712 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:30:24 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:16712 - EXIT @ 19681.52 | Bar: 6087 | 2025-10-11 12:00:00 | Qty: 50 | Reason: TrailStop | PnL: Rs-3985.61 (-0.40%)
+2025-12-08 00:30:24 - system - INFO - supertrend_strategy.py:447 - enter_long - PID:16712 - ENTRY LONG @ 19686.76, Qty: 50, Bar: 6106
+2025-12-08 00:30:24 - system - INFO - supertrend_strategy.py:463 - enter_long - PID:16712 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:30:24 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:16712 - ENTRY @ 19686.76 | Bar: 6106 | 2025-10-14 16:00:00 | Qty: 50 | Reason: Supertrend Flip + Filters
+2025-12-08 00:30:24 - system - INFO - supertrend_strategy.py:514 - exit_full - PID:16712 - FULL EXIT (TrailStop) @ 19588.20, Qty: 50, PnL: -4927.96, Equity: 27339.26
+2025-12-08 00:30:24 - system - INFO - supertrend_strategy.py:530 - exit_full - PID:16712 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:30:24 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:16712 - EXIT @ 19588.20 | Bar: 6113 | 2025-10-15 20:00:00 | Qty: 50 | Reason: TrailStop | PnL: Rs-4927.96 (-0.50%)
+2025-12-08 00:30:24 - system - INFO - test_supertrend_backtest.py:457 - run_backtest - PID:16712 - 
+====================================================================================================
+2025-12-08 00:30:24 - system - INFO - test_supertrend_backtest.py:458 - run_backtest - PID:16712 - BACKTEST COMPLETE
+2025-12-08 00:30:24 - system - INFO - test_supertrend_backtest.py:459 - run_backtest - PID:16712 - ====================================================================================================
+2025-12-08 00:30:24 - system - INFO - test_supertrend_backtest.py:211 - export_to_csv - PID:16712 - Trades exported to backtest_trades_4h.csv
+2025-12-08 00:38:57 - system - DEBUG - logger.py:42 - setup_logging - PID:4276 - Logging is set up.
+2025-12-08 00:38:57 - system - INFO - test_supertrend_backtest.py:382 - run_backtest - PID:4276 - Initializing Zerodha broker...
+2025-12-08 00:38:58 - system - INFO - supertrend_strategy.py:131 - __init__ - PID:4276 - SupertrendStrategy initialized with config: StrategyConfig(atr_period=10, supertrend_factor=3.0, start_date=datetime.datetime(2023, 1, 1, 0, 0), end_date=datetime.datetime(2025, 12, 8, 0, 38, 58, 904137), initial_atr_mult=2.0, trail_atr_mult=1.8, partial_exit_pct=40, take_profit_atr_mult=3.5, breakeven_atr_mult=0.6, breakeven_enabled=True, use_atr_confirm=True, atr_buffer_mult=0.15, use_volume_filter=False, vol_sma_len=20, vol_multiplier=0.5, use_rsi=False, rsi_len=14, rsi_upper=75, use_ema_trend=True, ema_fast=50, ema_slow=200, use_adx=True, adx_len=14, min_adx=18.0, max_drawdown_pct=20.0, drawdown_cooldown_bars=200, initial_capital=20000.0, qty_percent_of_equity=2.0, commission_pct=0.05, slippage=2, symbol='NSE:HDFCBANK', exchange='NSE', lot_size=1)
+2025-12-08 00:38:58 - system - INFO - test_supertrend_backtest.py:256 - fetch_4hour_data - PID:4276 - Fetching historical data for NSE:HDFCBANK from 2023-01-01 to 2025-12-08
+2025-12-08 00:38:58 - system - INFO - test_supertrend_backtest.py:257 - fetch_4hour_data - PID:4276 - Fetching 1-hour data (will resample to 4-hour timeframe)...
+2025-12-08 00:38:58 - system - ERROR - test_supertrend_backtest.py:352 - fetch_4hour_data - PID:4276 - Error fetching data: 'NoneType' object has no attribute 'instruments'
+Traceback (most recent call last):
+  File "D:\Trading\trading-algo-main\trading-algo-main\strategy\test_supertrend_backtest.py", line 260, in fetch_4hour_data
+    broker.download_instruments()
+  File "D:\Trading\trading-algo-main\trading-algo-main\brokers\core\gateway.py", line 175, in download_instruments
+    self.driver.download_instruments()
+  File "D:\Trading\trading-algo-main\trading-algo-main\brokers\integrations\zerodha\driver.py", line 371, in download_instruments
+    df = pd.DataFrame(self._kite.instruments())
+                      ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'instruments'
+2025-12-08 00:38:58 - system - WARNING - test_supertrend_backtest.py:354 - fetch_4hour_data - PID:4276 - Using sample data for demonstration
+2025-12-08 00:38:58 - system - INFO - test_supertrend_backtest.py:435 - run_backtest - PID:4276 - 
+====================================================================================================
+2025-12-08 00:38:58 - system - INFO - test_supertrend_backtest.py:436 - run_backtest - PID:4276 - STARTING BACKTEST
+2025-12-08 00:38:58 - system - INFO - test_supertrend_backtest.py:437 - run_backtest - PID:4276 - ====================================================================================================
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:447 - enter_long - PID:4276 - ENTRY LONG @ 19899.12, Qty: 4, Bar: 209
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:463 - enter_long - PID:4276 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:39:00 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:4276 - ENTRY @ 19899.12 | Bar: 209 | 2023-02-04 20:00:00 | Qty: 4 | Reason: Supertrend Flip + Filters
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:514 - exit_full - PID:4276 - FULL EXIT (TrailStop) @ 20002.22, Qty: 4, PnL: 412.43, Equity: 20412.22
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:530 - exit_full - PID:4276 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:39:00 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:4276 - EXIT @ 20002.22 | Bar: 218 | 2023-02-06 08:00:00 | Qty: 4 | Reason: TrailStop | PnL: Rs412.43 (0.52%)
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:447 - enter_long - PID:4276 - ENTRY LONG @ 21036.57, Qty: 4, Bar: 1000
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:463 - enter_long - PID:4276 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:39:00 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:4276 - ENTRY @ 21036.57 | Bar: 1000 | 2023-06-16 16:00:00 | Qty: 4 | Reason: Supertrend Flip + Filters
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:514 - exit_full - PID:4276 - FULL EXIT (TrailStop) @ 21036.57, Qty: 4, PnL: 0.00, Equity: 20412.22
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:530 - exit_full - PID:4276 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:39:00 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:4276 - EXIT @ 21036.57 | Bar: 1003 | 2023-06-17 04:00:00 | Qty: 4 | Reason: TrailStop | PnL: Rs0.00 (0.00%)
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:447 - enter_long - PID:4276 - ENTRY LONG @ 21687.86, Qty: 4, Bar: 1045
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:463 - enter_long - PID:4276 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:39:00 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:4276 - ENTRY @ 21687.86 | Bar: 1045 | 2023-06-24 04:00:00 | Qty: 4 | Reason: Supertrend Flip + Filters
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:514 - exit_full - PID:4276 - FULL EXIT (TrailStop) @ 21687.86, Qty: 4, PnL: 0.00, Equity: 20412.22
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:530 - exit_full - PID:4276 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:39:00 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:4276 - EXIT @ 21687.86 | Bar: 1047 | 2023-06-24 12:00:00 | Qty: 4 | Reason: TrailStop | PnL: Rs0.00 (0.00%)
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:447 - enter_long - PID:4276 - ENTRY LONG @ 22345.96, Qty: 4, Bar: 1157
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:463 - enter_long - PID:4276 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:39:00 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:4276 - ENTRY @ 22345.96 | Bar: 1157 | 2023-07-12 20:00:00 | Qty: 4 | Reason: Supertrend Flip + Filters
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:514 - exit_full - PID:4276 - FULL EXIT (TrailStop) @ 22345.96, Qty: 4, PnL: 0.00, Equity: 20412.22
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:530 - exit_full - PID:4276 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:39:00 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:4276 - EXIT @ 22345.96 | Bar: 1160 | 2023-07-13 08:00:00 | Qty: 4 | Reason: TrailStop | PnL: Rs0.00 (0.00%)
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:447 - enter_long - PID:4276 - ENTRY LONG @ 22596.63, Qty: 4, Bar: 1333
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:463 - enter_long - PID:4276 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:39:00 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:4276 - ENTRY @ 22596.63 | Bar: 1333 | 2023-08-11 04:00:00 | Qty: 4 | Reason: Supertrend Flip + Filters
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:514 - exit_full - PID:4276 - FULL EXIT (TrailStop) @ 22596.63, Qty: 4, PnL: 0.00, Equity: 20412.22
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:530 - exit_full - PID:4276 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:39:00 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:4276 - EXIT @ 22596.63 | Bar: 1334 | 2023-08-11 08:00:00 | Qty: 4 | Reason: TrailStop | PnL: Rs0.00 (0.00%)
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:447 - enter_long - PID:4276 - ENTRY LONG @ 23782.31, Qty: 4, Bar: 1520
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:463 - enter_long - PID:4276 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:39:00 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:4276 - ENTRY @ 23782.31 | Bar: 1520 | 2023-09-11 08:00:00 | Qty: 4 | Reason: Supertrend Flip + Filters
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:514 - exit_full - PID:4276 - FULL EXIT (TrailStop) @ 23782.31, Qty: 4, PnL: 0.00, Equity: 20412.22
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:530 - exit_full - PID:4276 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:39:00 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:4276 - EXIT @ 23782.31 | Bar: 1523 | 2023-09-11 20:00:00 | Qty: 4 | Reason: TrailStop | PnL: Rs0.00 (0.00%)
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:447 - enter_long - PID:4276 - ENTRY LONG @ 23287.57, Qty: 4, Bar: 1615
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:463 - enter_long - PID:4276 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:39:00 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:4276 - ENTRY @ 23287.57 | Bar: 1615 | 2023-09-27 04:00:00 | Qty: 4 | Reason: Supertrend Flip + Filters
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:514 - exit_full - PID:4276 - FULL EXIT (TrailStop) @ 23287.57, Qty: 4, PnL: 0.00, Equity: 20412.22
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:530 - exit_full - PID:4276 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:39:00 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:4276 - EXIT @ 23287.57 | Bar: 1616 | 2023-09-27 08:00:00 | Qty: 4 | Reason: TrailStop | PnL: Rs0.00 (0.00%)
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:447 - enter_long - PID:4276 - ENTRY LONG @ 23965.11, Qty: 4, Bar: 1677
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:463 - enter_long - PID:4276 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:39:00 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:4276 - ENTRY @ 23965.11 | Bar: 1677 | 2023-10-07 12:00:00 | Qty: 4 | Reason: Supertrend Flip + Filters
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:514 - exit_full - PID:4276 - FULL EXIT (TrailStop) @ 23965.11, Qty: 4, PnL: 0.00, Equity: 20412.22
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:530 - exit_full - PID:4276 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:39:00 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:4276 - EXIT @ 23965.11 | Bar: 1681 | 2023-10-08 04:00:00 | Qty: 4 | Reason: TrailStop | PnL: Rs0.00 (0.00%)
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:447 - enter_long - PID:4276 - ENTRY LONG @ 24425.75, Qty: 4, Bar: 1746
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:463 - enter_long - PID:4276 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:39:00 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:4276 - ENTRY @ 24425.75 | Bar: 1746 | 2023-10-19 00:00:00 | Qty: 4 | Reason: Supertrend Flip + Filters
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:514 - exit_full - PID:4276 - FULL EXIT (TrailStop) @ 24425.75, Qty: 4, PnL: 0.00, Equity: 20412.22
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:530 - exit_full - PID:4276 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:39:00 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:4276 - EXIT @ 24425.75 | Bar: 1750 | 2023-10-19 16:00:00 | Qty: 4 | Reason: TrailStop | PnL: Rs0.00 (0.00%)
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:447 - enter_long - PID:4276 - ENTRY LONG @ 24566.20, Qty: 4, Bar: 1759
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:463 - enter_long - PID:4276 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:39:00 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:4276 - ENTRY @ 24566.20 | Bar: 1759 | 2023-10-21 04:00:00 | Qty: 4 | Reason: Supertrend Flip + Filters
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:514 - exit_full - PID:4276 - FULL EXIT (TrailStop) @ 24587.02, Qty: 4, PnL: 83.27, Equity: 20495.45
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:530 - exit_full - PID:4276 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:39:00 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:4276 - EXIT @ 24587.02 | Bar: 1764 | 2023-10-22 00:00:00 | Qty: 4 | Reason: TrailStop | PnL: Rs83.27 (0.08%)
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:447 - enter_long - PID:4276 - ENTRY LONG @ 24075.13, Qty: 4, Bar: 1832
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:463 - enter_long - PID:4276 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:39:00 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:4276 - ENTRY @ 24075.13 | Bar: 1832 | 2023-11-02 08:00:00 | Qty: 4 | Reason: Supertrend Flip + Filters
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:514 - exit_full - PID:4276 - FULL EXIT (TrailStop) @ 24075.13, Qty: 4, PnL: 0.00, Equity: 20495.45
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:530 - exit_full - PID:4276 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:39:00 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:4276 - EXIT @ 24075.13 | Bar: 1834 | 2023-11-02 16:00:00 | Qty: 4 | Reason: TrailStop | PnL: Rs0.00 (0.00%)
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:447 - enter_long - PID:4276 - ENTRY LONG @ 24160.98, Qty: 4, Bar: 2034
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:463 - enter_long - PID:4276 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:39:00 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:4276 - ENTRY @ 24160.98 | Bar: 2034 | 2023-12-06 00:00:00 | Qty: 4 | Reason: Supertrend Flip + Filters
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:514 - exit_full - PID:4276 - FULL EXIT (TrailStop) @ 24201.47, Qty: 4, PnL: 161.98, Equity: 20657.35
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:530 - exit_full - PID:4276 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:39:00 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:4276 - EXIT @ 24201.47 | Bar: 2039 | 2023-12-06 20:00:00 | Qty: 4 | Reason: TrailStop | PnL: Rs161.98 (0.17%)
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:447 - enter_long - PID:4276 - ENTRY LONG @ 24297.21, Qty: 4, Bar: 2619
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:463 - enter_long - PID:4276 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:39:00 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:4276 - ENTRY @ 24297.21 | Bar: 2619 | 2024-03-12 12:00:00 | Qty: 4 | Reason: Supertrend Flip + Filters
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:485 - exit_partial - PID:4276 - PARTIAL EXIT (TP) @ 24484.81, Qty: 1, Remaining: 3, PnL: 187.60
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:501 - exit_partial - PID:4276 - Partial exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:39:00 - system - INFO - test_supertrend_backtest.py:80 - add_partial_exit - PID:4276 - PARTIAL EXIT @ 24484.81 | Bar: 2624 | Qty: 1 | PnL: Rs187.60 (0.77%)
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:514 - exit_full - PID:4276 - FULL EXIT (TrailStop) @ 24467.23, Qty: 3, PnL: 510.07, Equity: 21354.67
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:530 - exit_full - PID:4276 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:39:00 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:4276 - EXIT @ 24467.23 | Bar: 2629 | 2024-03-14 04:00:00 | Qty: 3 | Reason: TrailStop | PnL: Rs510.07 (0.70%)
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:447 - enter_long - PID:4276 - ENTRY LONG @ 24695.26, Qty: 4, Bar: 2655
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:463 - enter_long - PID:4276 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:39:00 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:4276 - ENTRY @ 24695.26 | Bar: 2655 | 2024-03-18 12:00:00 | Qty: 4 | Reason: Supertrend Flip + Filters
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:514 - exit_full - PID:4276 - FULL EXIT (TrailStop) @ 24695.26, Qty: 4, PnL: 0.00, Equity: 21354.67
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:530 - exit_full - PID:4276 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:39:00 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:4276 - EXIT @ 24695.26 | Bar: 2660 | 2024-03-19 08:00:00 | Qty: 4 | Reason: TrailStop | PnL: Rs0.00 (0.00%)
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:447 - enter_long - PID:4276 - ENTRY LONG @ 25496.71, Qty: 4, Bar: 2751
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:463 - enter_long - PID:4276 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:39:00 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:4276 - ENTRY @ 25496.71 | Bar: 2751 | 2024-04-03 12:00:00 | Qty: 4 | Reason: Supertrend Flip + Filters
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:514 - exit_full - PID:4276 - FULL EXIT (TrailStop) @ 25437.25, Qty: 4, PnL: -237.82, Equity: 21116.97
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:530 - exit_full - PID:4276 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:39:00 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:4276 - EXIT @ 25437.25 | Bar: 2755 | 2024-04-04 04:00:00 | Qty: 4 | Reason: TrailStop | PnL: Rs-237.82 (-0.23%)
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:447 - enter_long - PID:4276 - ENTRY LONG @ 24964.04, Qty: 4, Bar: 2801
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:463 - enter_long - PID:4276 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:39:00 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:4276 - ENTRY @ 24964.04 | Bar: 2801 | 2024-04-11 20:00:00 | Qty: 4 | Reason: Supertrend Flip + Filters
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:514 - exit_full - PID:4276 - FULL EXIT (TrailStop) @ 24964.04, Qty: 4, PnL: 0.00, Equity: 21116.97
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:530 - exit_full - PID:4276 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:39:00 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:4276 - EXIT @ 24964.04 | Bar: 2803 | 2024-04-12 04:00:00 | Qty: 4 | Reason: TrailStop | PnL: Rs0.00 (0.00%)
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:447 - enter_long - PID:4276 - ENTRY LONG @ 24935.25, Qty: 4, Bar: 2814
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:463 - enter_long - PID:4276 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:39:00 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:4276 - ENTRY @ 24935.25 | Bar: 2814 | 2024-04-14 00:00:00 | Qty: 4 | Reason: Supertrend Flip + Filters
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:514 - exit_full - PID:4276 - FULL EXIT (TrailStop) @ 24949.31, Qty: 4, PnL: 56.25, Equity: 21173.19
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:530 - exit_full - PID:4276 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:39:00 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:4276 - EXIT @ 24949.31 | Bar: 2819 | 2024-04-14 20:00:00 | Qty: 4 | Reason: TrailStop | PnL: Rs56.25 (0.06%)
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:447 - enter_long - PID:4276 - ENTRY LONG @ 24159.85, Qty: 4, Bar: 3382
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:463 - enter_long - PID:4276 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:39:00 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:4276 - ENTRY @ 24159.85 | Bar: 3382 | 2024-07-17 16:00:00 | Qty: 4 | Reason: Supertrend Flip + Filters
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:514 - exit_full - PID:4276 - FULL EXIT (TrailStop) @ 24178.35, Qty: 4, PnL: 74.01, Equity: 21247.16
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:530 - exit_full - PID:4276 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:39:00 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:4276 - EXIT @ 24178.35 | Bar: 3390 | 2024-07-19 00:00:00 | Qty: 4 | Reason: TrailStop | PnL: Rs74.01 (0.08%)
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:447 - enter_long - PID:4276 - ENTRY LONG @ 24626.64, Qty: 4, Bar: 3461
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:463 - enter_long - PID:4276 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:39:00 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:4276 - ENTRY @ 24626.64 | Bar: 3461 | 2024-07-30 20:00:00 | Qty: 4 | Reason: Supertrend Flip + Filters
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:514 - exit_full - PID:4276 - FULL EXIT (TrailStop) @ 24626.64, Qty: 4, PnL: 0.00, Equity: 21247.16
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:530 - exit_full - PID:4276 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:39:00 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:4276 - EXIT @ 24626.64 | Bar: 3465 | 2024-07-31 12:00:00 | Qty: 4 | Reason: TrailStop | PnL: Rs0.00 (0.00%)
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:447 - enter_long - PID:4276 - ENTRY LONG @ 24366.36, Qty: 4, Bar: 3496
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:463 - enter_long - PID:4276 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:39:00 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:4276 - ENTRY @ 24366.36 | Bar: 3496 | 2024-08-05 16:00:00 | Qty: 4 | Reason: Supertrend Flip + Filters
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:514 - exit_full - PID:4276 - FULL EXIT (TrailStop) @ 24366.36, Qty: 4, PnL: 0.00, Equity: 21247.16
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:530 - exit_full - PID:4276 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:39:00 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:4276 - EXIT @ 24366.36 | Bar: 3497 | 2024-08-05 20:00:00 | Qty: 4 | Reason: TrailStop | PnL: Rs0.00 (0.00%)
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:447 - enter_long - PID:4276 - ENTRY LONG @ 25457.45, Qty: 4, Bar: 3717
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:463 - enter_long - PID:4276 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:39:00 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:4276 - ENTRY @ 25457.45 | Bar: 3717 | 2024-09-11 12:00:00 | Qty: 4 | Reason: Supertrend Flip + Filters
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:514 - exit_full - PID:4276 - FULL EXIT (TrailStop) @ 25457.45, Qty: 4, PnL: 0.00, Equity: 21247.16
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:530 - exit_full - PID:4276 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:39:00 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:4276 - EXIT @ 25457.45 | Bar: 3722 | 2024-09-12 08:00:00 | Qty: 4 | Reason: TrailStop | PnL: Rs0.00 (0.00%)
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:447 - enter_long - PID:4276 - ENTRY LONG @ 21670.76, Qty: 4, Bar: 5264
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:463 - enter_long - PID:4276 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:39:00 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:4276 - ENTRY @ 21670.76 | Bar: 5264 | 2025-05-27 08:00:00 | Qty: 4 | Reason: Supertrend Flip + Filters
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:514 - exit_full - PID:4276 - FULL EXIT (TrailStop) @ 21670.76, Qty: 4, PnL: 0.00, Equity: 21247.16
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:530 - exit_full - PID:4276 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:39:00 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:4276 - EXIT @ 21670.76 | Bar: 5267 | 2025-05-27 20:00:00 | Qty: 4 | Reason: TrailStop | PnL: Rs0.00 (0.00%)
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:447 - enter_long - PID:4276 - ENTRY LONG @ 19761.23, Qty: 4, Bar: 6082
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:463 - enter_long - PID:4276 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:39:00 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:4276 - ENTRY @ 19761.23 | Bar: 6082 | 2025-10-10 16:00:00 | Qty: 4 | Reason: Supertrend Flip + Filters
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:514 - exit_full - PID:4276 - FULL EXIT (TrailStop) @ 19681.52, Qty: 4, PnL: -318.85, Equity: 20928.47
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:530 - exit_full - PID:4276 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:39:00 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:4276 - EXIT @ 19681.52 | Bar: 6087 | 2025-10-11 12:00:00 | Qty: 4 | Reason: TrailStop | PnL: Rs-318.85 (-0.40%)
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:447 - enter_long - PID:4276 - ENTRY LONG @ 19686.76, Qty: 4, Bar: 6106
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:463 - enter_long - PID:4276 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:39:00 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:4276 - ENTRY @ 19686.76 | Bar: 6106 | 2025-10-14 16:00:00 | Qty: 4 | Reason: Supertrend Flip + Filters
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:514 - exit_full - PID:4276 - FULL EXIT (TrailStop) @ 19588.20, Qty: 4, PnL: -394.24, Equity: 20534.43
+2025-12-08 00:39:00 - system - INFO - supertrend_strategy.py:530 - exit_full - PID:4276 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 00:39:00 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:4276 - EXIT @ 19588.20 | Bar: 6113 | 2025-10-15 20:00:00 | Qty: 4 | Reason: TrailStop | PnL: Rs-394.24 (-0.50%)
+2025-12-08 00:39:01 - system - INFO - test_supertrend_backtest.py:457 - run_backtest - PID:4276 - 
+====================================================================================================
+2025-12-08 00:39:01 - system - INFO - test_supertrend_backtest.py:458 - run_backtest - PID:4276 - BACKTEST COMPLETE
+2025-12-08 00:39:01 - system - INFO - test_supertrend_backtest.py:459 - run_backtest - PID:4276 - ====================================================================================================
+2025-12-08 00:39:01 - system - INFO - test_supertrend_backtest.py:211 - export_to_csv - PID:4276 - Trades exported to backtest_trades_4h.csv
+2025-12-08 01:10:27 - system - DEBUG - logger.py:42 - setup_logging - PID:27716 - Logging is set up.
+2025-12-08 01:10:29 - system - INFO - supertrend_strategy.py:131 - __init__ - PID:27716 - SupertrendStrategy initialized with config: StrategyConfig(atr_period=10, supertrend_factor=3.0, start_date=datetime.datetime(2018, 1, 1, 0, 0), end_date=datetime.datetime(2069, 12, 31, 23, 59, 59), initial_atr_mult=2.0, trail_atr_mult=1.8, partial_exit_pct=40, take_profit_atr_mult=3.5, breakeven_atr_mult=0.6, breakeven_enabled=True, use_atr_confirm=True, atr_buffer_mult=0.15, use_volume_filter=False, vol_sma_len=20, vol_multiplier=0.5, use_rsi=False, rsi_len=14, rsi_upper=75, use_ema_trend=True, ema_fast=50, ema_slow=200, use_adx=True, adx_len=14, min_adx=18.0, max_drawdown_pct=20.0, drawdown_cooldown_bars=200, initial_capital=20000.0, qty_percent_of_equity=2.0, commission_pct=0.05, slippage=2, symbol='NSE:NIFTY 50', exchange='NFO', lot_size=50)
+2025-12-08 01:10:29 - system - INFO - supertrend_strategy.py:734 - main - PID:27716 - Fetching historical data from 2024-12-08 to 2025-12-08
+2025-12-08 01:10:29 - system - WARNING - supertrend_strategy.py:741 - main - PID:27716 - Broker authentication failed: 'NoneType' object has no attribute 'instruments'
+2025-12-08 01:10:29 - system - WARNING - supertrend_strategy.py:742 - main - PID:27716 - This is expected if .env file is not configured with Zerodha credentials
+2025-12-08 01:10:29 - system - WARNING - supertrend_strategy.py:743 - main - PID:27716 - For testing, please use: python strategy/test_supertrend_backtest.py
+2025-12-08 01:10:29 - system - WARNING - supertrend_strategy.py:744 - main - PID:27716 - Or configure your .env file with valid Zerodha API credentials
+2025-12-08 01:15:42 - system - DEBUG - logger.py:42 - setup_logging - PID:8516 - Logging is set up.
+2025-12-08 01:15:44 - system - INFO - supertrend_strategy.py:131 - __init__ - PID:8516 - SupertrendStrategy initialized with config: StrategyConfig(atr_period=10, supertrend_factor=3.0, start_date=datetime.datetime(2018, 1, 1, 0, 0), end_date=datetime.datetime(2069, 12, 31, 23, 59, 59), initial_atr_mult=2.0, trail_atr_mult=1.8, partial_exit_pct=40, take_profit_atr_mult=3.5, breakeven_atr_mult=0.6, breakeven_enabled=True, use_atr_confirm=True, atr_buffer_mult=0.15, use_volume_filter=False, vol_sma_len=20, vol_multiplier=0.5, use_rsi=False, rsi_len=14, rsi_upper=75, use_ema_trend=True, ema_fast=50, ema_slow=200, use_adx=True, adx_len=14, min_adx=18.0, max_drawdown_pct=20.0, drawdown_cooldown_bars=200, initial_capital=20000.0, qty_percent_of_equity=2.0, commission_pct=0.05, slippage=2, symbol='NSE:NIFTY 50', exchange='NFO', lot_size=50)
+2025-12-08 01:15:44 - system - INFO - supertrend_strategy.py:734 - main - PID:8516 - Fetching historical data from 2024-12-08 to 2025-12-08
+2025-12-08 01:15:44 - system - WARNING - supertrend_strategy.py:741 - main - PID:8516 - Broker authentication failed: 'NoneType' object has no attribute 'instruments'
+2025-12-08 01:15:44 - system - WARNING - supertrend_strategy.py:742 - main - PID:8516 - This is expected if .env file is not configured with Zerodha credentials
+2025-12-08 01:15:44 - system - WARNING - supertrend_strategy.py:743 - main - PID:8516 - For testing, please use: python strategy/test_supertrend_backtest.py
+2025-12-08 01:15:44 - system - WARNING - supertrend_strategy.py:744 - main - PID:8516 - Or configure your .env file with valid Zerodha API credentials
+2025-12-08 01:15:52 - system - DEBUG - logger.py:42 - setup_logging - PID:9132 - Logging is set up.
+2025-12-08 01:15:52 - system - INFO - test_supertrend_backtest.py:382 - run_backtest - PID:9132 - Initializing Zerodha broker...
+2025-12-08 01:15:53 - system - INFO - supertrend_strategy.py:131 - __init__ - PID:9132 - SupertrendStrategy initialized with config: StrategyConfig(atr_period=10, supertrend_factor=3.0, start_date=datetime.datetime(2023, 1, 1, 0, 0), end_date=datetime.datetime(2025, 12, 8, 1, 15, 53, 750387), initial_atr_mult=2.0, trail_atr_mult=1.8, partial_exit_pct=40, take_profit_atr_mult=3.5, breakeven_atr_mult=0.6, breakeven_enabled=True, use_atr_confirm=True, atr_buffer_mult=0.15, use_volume_filter=False, vol_sma_len=20, vol_multiplier=0.5, use_rsi=False, rsi_len=14, rsi_upper=75, use_ema_trend=True, ema_fast=50, ema_slow=200, use_adx=True, adx_len=14, min_adx=18.0, max_drawdown_pct=20.0, drawdown_cooldown_bars=200, initial_capital=20000.0, qty_percent_of_equity=2.0, commission_pct=0.05, slippage=2, symbol='NSE:HDFCBANK', exchange='NSE', lot_size=1)
+2025-12-08 01:15:53 - system - INFO - test_supertrend_backtest.py:256 - fetch_4hour_data - PID:9132 - Fetching historical data for NSE:HDFCBANK from 2023-01-01 to 2025-12-08
+2025-12-08 01:15:53 - system - INFO - test_supertrend_backtest.py:257 - fetch_4hour_data - PID:9132 - Fetching 1-hour data (will resample to 4-hour timeframe)...
+2025-12-08 01:15:53 - system - ERROR - test_supertrend_backtest.py:352 - fetch_4hour_data - PID:9132 - Error fetching data: 'NoneType' object has no attribute 'instruments'
+Traceback (most recent call last):
+  File "D:\Trading\trading-algo-main\trading-algo-main\strategy\test_supertrend_backtest.py", line 260, in fetch_4hour_data
+    broker.download_instruments()
+  File "D:\Trading\trading-algo-main\trading-algo-main\brokers\core\gateway.py", line 175, in download_instruments
+    self.driver.download_instruments()
+  File "D:\Trading\trading-algo-main\trading-algo-main\brokers\integrations\zerodha\driver.py", line 371, in download_instruments
+    df = pd.DataFrame(self._kite.instruments())
+                      ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'instruments'
+2025-12-08 01:15:53 - system - WARNING - test_supertrend_backtest.py:354 - fetch_4hour_data - PID:9132 - Using sample data for demonstration
+2025-12-08 01:15:53 - system - INFO - test_supertrend_backtest.py:435 - run_backtest - PID:9132 - 
+====================================================================================================
+2025-12-08 01:15:53 - system - INFO - test_supertrend_backtest.py:436 - run_backtest - PID:9132 - STARTING BACKTEST
+2025-12-08 01:15:53 - system - INFO - test_supertrend_backtest.py:437 - run_backtest - PID:9132 - ====================================================================================================
+2025-12-08 01:15:55 - system - INFO - supertrend_strategy.py:487 - enter_long - PID:9132 - ENTRY LONG @ 19899.12, Qty: 2, Bar: 209
+2025-12-08 01:15:55 - system - INFO - supertrend_strategy.py:503 - enter_long - PID:9132 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:15:55 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:9132 - ENTRY @ 19899.12 | Bar: 209 | 2023-02-04 20:00:00 | Qty: 2 | Reason: Supertrend Flip + Filters
+2025-12-08 01:15:55 - system - INFO - supertrend_strategy.py:554 - exit_full - PID:9132 - FULL EXIT (TrailStop) @ 20002.22, Qty: 2, PnL: 206.21, Equity: 20206.11
+2025-12-08 01:15:55 - system - INFO - supertrend_strategy.py:570 - exit_full - PID:9132 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:15:55 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:9132 - EXIT @ 20002.22 | Bar: 218 | 2023-02-06 08:00:00 | Qty: 2 | Reason: TrailStop | PnL: Rs206.21 (0.52%)
+2025-12-08 01:15:55 - system - INFO - supertrend_strategy.py:487 - enter_long - PID:9132 - ENTRY LONG @ 21036.57, Qty: 3, Bar: 1000
+2025-12-08 01:15:55 - system - INFO - supertrend_strategy.py:503 - enter_long - PID:9132 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:15:55 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:9132 - ENTRY @ 21036.57 | Bar: 1000 | 2023-06-16 16:00:00 | Qty: 3 | Reason: Supertrend Flip + Filters
+2025-12-08 01:15:55 - system - INFO - supertrend_strategy.py:554 - exit_full - PID:9132 - FULL EXIT (TrailStop) @ 21036.57, Qty: 3, PnL: 0.00, Equity: 20206.11
+2025-12-08 01:15:55 - system - INFO - supertrend_strategy.py:570 - exit_full - PID:9132 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:15:55 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:9132 - EXIT @ 21036.57 | Bar: 1003 | 2023-06-17 04:00:00 | Qty: 3 | Reason: TrailStop | PnL: Rs0.00 (0.00%)
+2025-12-08 01:15:55 - system - INFO - supertrend_strategy.py:487 - enter_long - PID:9132 - ENTRY LONG @ 21687.86, Qty: 3, Bar: 1045
+2025-12-08 01:15:55 - system - INFO - supertrend_strategy.py:503 - enter_long - PID:9132 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:15:55 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:9132 - ENTRY @ 21687.86 | Bar: 1045 | 2023-06-24 04:00:00 | Qty: 3 | Reason: Supertrend Flip + Filters
+2025-12-08 01:15:55 - system - INFO - supertrend_strategy.py:554 - exit_full - PID:9132 - FULL EXIT (TrailStop) @ 21687.86, Qty: 3, PnL: 0.00, Equity: 20206.11
+2025-12-08 01:15:55 - system - INFO - supertrend_strategy.py:570 - exit_full - PID:9132 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:15:55 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:9132 - EXIT @ 21687.86 | Bar: 1047 | 2023-06-24 12:00:00 | Qty: 3 | Reason: TrailStop | PnL: Rs0.00 (0.00%)
+2025-12-08 01:15:55 - system - INFO - supertrend_strategy.py:487 - enter_long - PID:9132 - ENTRY LONG @ 22345.96, Qty: 2, Bar: 1157
+2025-12-08 01:15:55 - system - INFO - supertrend_strategy.py:503 - enter_long - PID:9132 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:15:55 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:9132 - ENTRY @ 22345.96 | Bar: 1157 | 2023-07-12 20:00:00 | Qty: 2 | Reason: Supertrend Flip + Filters
+2025-12-08 01:15:55 - system - INFO - supertrend_strategy.py:554 - exit_full - PID:9132 - FULL EXIT (TrailStop) @ 22345.96, Qty: 2, PnL: 0.00, Equity: 20206.11
+2025-12-08 01:15:55 - system - INFO - supertrend_strategy.py:570 - exit_full - PID:9132 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:15:55 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:9132 - EXIT @ 22345.96 | Bar: 1160 | 2023-07-13 08:00:00 | Qty: 2 | Reason: TrailStop | PnL: Rs0.00 (0.00%)
+2025-12-08 01:15:55 - system - INFO - supertrend_strategy.py:487 - enter_long - PID:9132 - ENTRY LONG @ 22596.63, Qty: 3, Bar: 1333
+2025-12-08 01:15:55 - system - INFO - supertrend_strategy.py:503 - enter_long - PID:9132 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:15:55 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:9132 - ENTRY @ 22596.63 | Bar: 1333 | 2023-08-11 04:00:00 | Qty: 3 | Reason: Supertrend Flip + Filters
+2025-12-08 01:15:55 - system - INFO - supertrend_strategy.py:554 - exit_full - PID:9132 - FULL EXIT (TrailStop) @ 22596.63, Qty: 3, PnL: 0.00, Equity: 20206.11
+2025-12-08 01:15:55 - system - INFO - supertrend_strategy.py:570 - exit_full - PID:9132 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:15:55 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:9132 - EXIT @ 22596.63 | Bar: 1334 | 2023-08-11 08:00:00 | Qty: 3 | Reason: TrailStop | PnL: Rs0.00 (0.00%)
+2025-12-08 01:15:55 - system - INFO - supertrend_strategy.py:487 - enter_long - PID:9132 - ENTRY LONG @ 23782.31, Qty: 2, Bar: 1520
+2025-12-08 01:15:55 - system - INFO - supertrend_strategy.py:503 - enter_long - PID:9132 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:15:55 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:9132 - ENTRY @ 23782.31 | Bar: 1520 | 2023-09-11 08:00:00 | Qty: 2 | Reason: Supertrend Flip + Filters
+2025-12-08 01:15:55 - system - INFO - supertrend_strategy.py:554 - exit_full - PID:9132 - FULL EXIT (TrailStop) @ 23782.31, Qty: 2, PnL: 0.00, Equity: 20206.11
+2025-12-08 01:15:55 - system - INFO - supertrend_strategy.py:570 - exit_full - PID:9132 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:15:55 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:9132 - EXIT @ 23782.31 | Bar: 1523 | 2023-09-11 20:00:00 | Qty: 2 | Reason: TrailStop | PnL: Rs0.00 (0.00%)
+2025-12-08 01:15:55 - system - INFO - supertrend_strategy.py:487 - enter_long - PID:9132 - ENTRY LONG @ 23287.57, Qty: 3, Bar: 1615
+2025-12-08 01:15:55 - system - INFO - supertrend_strategy.py:503 - enter_long - PID:9132 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:15:55 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:9132 - ENTRY @ 23287.57 | Bar: 1615 | 2023-09-27 04:00:00 | Qty: 3 | Reason: Supertrend Flip + Filters
+2025-12-08 01:15:55 - system - INFO - supertrend_strategy.py:554 - exit_full - PID:9132 - FULL EXIT (TrailStop) @ 23287.57, Qty: 3, PnL: 0.00, Equity: 20206.11
+2025-12-08 01:15:55 - system - INFO - supertrend_strategy.py:570 - exit_full - PID:9132 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:15:55 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:9132 - EXIT @ 23287.57 | Bar: 1616 | 2023-09-27 08:00:00 | Qty: 3 | Reason: TrailStop | PnL: Rs0.00 (0.00%)
+2025-12-08 01:15:55 - system - INFO - supertrend_strategy.py:487 - enter_long - PID:9132 - ENTRY LONG @ 23965.11, Qty: 3, Bar: 1677
+2025-12-08 01:15:55 - system - INFO - supertrend_strategy.py:503 - enter_long - PID:9132 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:15:55 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:9132 - ENTRY @ 23965.11 | Bar: 1677 | 2023-10-07 12:00:00 | Qty: 3 | Reason: Supertrend Flip + Filters
+2025-12-08 01:15:55 - system - INFO - supertrend_strategy.py:554 - exit_full - PID:9132 - FULL EXIT (TrailStop) @ 23965.11, Qty: 3, PnL: 0.00, Equity: 20206.11
+2025-12-08 01:15:55 - system - INFO - supertrend_strategy.py:570 - exit_full - PID:9132 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:15:55 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:9132 - EXIT @ 23965.11 | Bar: 1681 | 2023-10-08 04:00:00 | Qty: 3 | Reason: TrailStop | PnL: Rs0.00 (0.00%)
+2025-12-08 01:15:55 - system - INFO - supertrend_strategy.py:487 - enter_long - PID:9132 - ENTRY LONG @ 24425.75, Qty: 3, Bar: 1746
+2025-12-08 01:15:55 - system - INFO - supertrend_strategy.py:503 - enter_long - PID:9132 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:15:55 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:9132 - ENTRY @ 24425.75 | Bar: 1746 | 2023-10-19 00:00:00 | Qty: 3 | Reason: Supertrend Flip + Filters
+2025-12-08 01:15:55 - system - INFO - supertrend_strategy.py:554 - exit_full - PID:9132 - FULL EXIT (TrailStop) @ 24425.75, Qty: 3, PnL: 0.00, Equity: 20206.11
+2025-12-08 01:15:55 - system - INFO - supertrend_strategy.py:570 - exit_full - PID:9132 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:15:55 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:9132 - EXIT @ 24425.75 | Bar: 1750 | 2023-10-19 16:00:00 | Qty: 3 | Reason: TrailStop | PnL: Rs0.00 (0.00%)
+2025-12-08 01:15:55 - system - INFO - supertrend_strategy.py:487 - enter_long - PID:9132 - ENTRY LONG @ 24566.20, Qty: 2, Bar: 1759
+2025-12-08 01:15:55 - system - INFO - supertrend_strategy.py:503 - enter_long - PID:9132 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:15:55 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:9132 - ENTRY @ 24566.20 | Bar: 1759 | 2023-10-21 04:00:00 | Qty: 2 | Reason: Supertrend Flip + Filters
+2025-12-08 01:15:55 - system - INFO - supertrend_strategy.py:554 - exit_full - PID:9132 - FULL EXIT (TrailStop) @ 24587.02, Qty: 2, PnL: 41.64, Equity: 20247.73
+2025-12-08 01:15:55 - system - INFO - supertrend_strategy.py:570 - exit_full - PID:9132 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:15:55 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:9132 - EXIT @ 24587.02 | Bar: 1764 | 2023-10-22 00:00:00 | Qty: 2 | Reason: TrailStop | PnL: Rs41.64 (0.08%)
+2025-12-08 01:15:55 - system - INFO - supertrend_strategy.py:487 - enter_long - PID:9132 - ENTRY LONG @ 24075.13, Qty: 3, Bar: 1832
+2025-12-08 01:15:55 - system - INFO - supertrend_strategy.py:503 - enter_long - PID:9132 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:15:55 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:9132 - ENTRY @ 24075.13 | Bar: 1832 | 2023-11-02 08:00:00 | Qty: 3 | Reason: Supertrend Flip + Filters
+2025-12-08 01:15:55 - system - INFO - supertrend_strategy.py:554 - exit_full - PID:9132 - FULL EXIT (TrailStop) @ 24075.13, Qty: 3, PnL: 0.00, Equity: 20247.73
+2025-12-08 01:15:55 - system - INFO - supertrend_strategy.py:570 - exit_full - PID:9132 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:15:55 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:9132 - EXIT @ 24075.13 | Bar: 1834 | 2023-11-02 16:00:00 | Qty: 3 | Reason: TrailStop | PnL: Rs0.00 (0.00%)
+2025-12-08 01:15:55 - system - INFO - supertrend_strategy.py:487 - enter_long - PID:9132 - ENTRY LONG @ 24160.98, Qty: 3, Bar: 2034
+2025-12-08 01:15:55 - system - INFO - supertrend_strategy.py:503 - enter_long - PID:9132 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:15:55 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:9132 - ENTRY @ 24160.98 | Bar: 2034 | 2023-12-06 00:00:00 | Qty: 3 | Reason: Supertrend Flip + Filters
+2025-12-08 01:15:55 - system - INFO - supertrend_strategy.py:554 - exit_full - PID:9132 - FULL EXIT (TrailStop) @ 24201.47, Qty: 3, PnL: 121.49, Equity: 20369.15
+2025-12-08 01:15:55 - system - INFO - supertrend_strategy.py:570 - exit_full - PID:9132 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:15:55 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:9132 - EXIT @ 24201.47 | Bar: 2039 | 2023-12-06 20:00:00 | Qty: 3 | Reason: TrailStop | PnL: Rs121.49 (0.17%)
+2025-12-08 01:15:55 - system - INFO - supertrend_strategy.py:487 - enter_long - PID:9132 - ENTRY LONG @ 24297.21, Qty: 4, Bar: 2619
+2025-12-08 01:15:55 - system - INFO - supertrend_strategy.py:503 - enter_long - PID:9132 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:15:55 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:9132 - ENTRY @ 24297.21 | Bar: 2619 | 2024-03-12 12:00:00 | Qty: 4 | Reason: Supertrend Flip + Filters
+2025-12-08 01:15:55 - system - INFO - supertrend_strategy.py:525 - exit_partial - PID:9132 - PARTIAL EXIT (TP) @ 24484.81, Qty: 1, Remaining: 3, PnL: 187.60
+2025-12-08 01:15:55 - system - INFO - supertrend_strategy.py:541 - exit_partial - PID:9132 - Partial exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:15:55 - system - INFO - test_supertrend_backtest.py:80 - add_partial_exit - PID:9132 - PARTIAL EXIT @ 24484.81 | Bar: 2624 | Qty: 1 | PnL: Rs187.60 (0.77%)
+2025-12-08 01:15:55 - system - INFO - supertrend_strategy.py:554 - exit_full - PID:9132 - FULL EXIT (TrailStop) @ 24467.23, Qty: 3, PnL: 510.07, Equity: 21066.47
+2025-12-08 01:15:55 - system - INFO - supertrend_strategy.py:570 - exit_full - PID:9132 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:15:55 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:9132 - EXIT @ 24467.23 | Bar: 2629 | 2024-03-14 04:00:00 | Qty: 3 | Reason: TrailStop | PnL: Rs510.07 (0.70%)
+2025-12-08 01:15:55 - system - INFO - supertrend_strategy.py:487 - enter_long - PID:9132 - ENTRY LONG @ 24695.26, Qty: 3, Bar: 2655
+2025-12-08 01:15:55 - system - INFO - supertrend_strategy.py:503 - enter_long - PID:9132 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:15:55 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:9132 - ENTRY @ 24695.26 | Bar: 2655 | 2024-03-18 12:00:00 | Qty: 3 | Reason: Supertrend Flip + Filters
+2025-12-08 01:15:55 - system - INFO - supertrend_strategy.py:554 - exit_full - PID:9132 - FULL EXIT (TrailStop) @ 24695.26, Qty: 3, PnL: 0.00, Equity: 21066.47
+2025-12-08 01:15:55 - system - INFO - supertrend_strategy.py:570 - exit_full - PID:9132 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:15:55 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:9132 - EXIT @ 24695.26 | Bar: 2660 | 2024-03-19 08:00:00 | Qty: 3 | Reason: TrailStop | PnL: Rs0.00 (0.00%)
+2025-12-08 01:15:55 - system - INFO - supertrend_strategy.py:487 - enter_long - PID:9132 - ENTRY LONG @ 25496.71, Qty: 3, Bar: 2751
+2025-12-08 01:15:55 - system - INFO - supertrend_strategy.py:503 - enter_long - PID:9132 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:15:55 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:9132 - ENTRY @ 25496.71 | Bar: 2751 | 2024-04-03 12:00:00 | Qty: 3 | Reason: Supertrend Flip + Filters
+2025-12-08 01:15:55 - system - INFO - supertrend_strategy.py:554 - exit_full - PID:9132 - FULL EXIT (TrailStop) @ 25437.25, Qty: 3, PnL: -178.37, Equity: 20888.19
+2025-12-08 01:15:55 - system - INFO - supertrend_strategy.py:570 - exit_full - PID:9132 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:15:55 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:9132 - EXIT @ 25437.25 | Bar: 2755 | 2024-04-04 04:00:00 | Qty: 3 | Reason: TrailStop | PnL: Rs-178.37 (-0.23%)
+2025-12-08 01:15:55 - system - INFO - supertrend_strategy.py:487 - enter_long - PID:9132 - ENTRY LONG @ 24964.04, Qty: 2, Bar: 2801
+2025-12-08 01:15:55 - system - INFO - supertrend_strategy.py:503 - enter_long - PID:9132 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:15:55 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:9132 - ENTRY @ 24964.04 | Bar: 2801 | 2024-04-11 20:00:00 | Qty: 2 | Reason: Supertrend Flip + Filters
+2025-12-08 01:15:55 - system - INFO - supertrend_strategy.py:554 - exit_full - PID:9132 - FULL EXIT (TrailStop) @ 24964.04, Qty: 2, PnL: 0.00, Equity: 20888.19
+2025-12-08 01:15:55 - system - INFO - supertrend_strategy.py:570 - exit_full - PID:9132 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:15:55 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:9132 - EXIT @ 24964.04 | Bar: 2803 | 2024-04-12 04:00:00 | Qty: 2 | Reason: TrailStop | PnL: Rs0.00 (0.00%)
+2025-12-08 01:15:55 - system - INFO - supertrend_strategy.py:487 - enter_long - PID:9132 - ENTRY LONG @ 24935.25, Qty: 3, Bar: 2814
+2025-12-08 01:15:55 - system - INFO - supertrend_strategy.py:503 - enter_long - PID:9132 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:15:55 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:9132 - ENTRY @ 24935.25 | Bar: 2814 | 2024-04-14 00:00:00 | Qty: 3 | Reason: Supertrend Flip + Filters
+2025-12-08 01:15:55 - system - INFO - supertrend_strategy.py:554 - exit_full - PID:9132 - FULL EXIT (TrailStop) @ 24949.31, Qty: 3, PnL: 42.19, Equity: 20930.36
+2025-12-08 01:15:55 - system - INFO - supertrend_strategy.py:570 - exit_full - PID:9132 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:15:55 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:9132 - EXIT @ 24949.31 | Bar: 2819 | 2024-04-14 20:00:00 | Qty: 3 | Reason: TrailStop | PnL: Rs42.19 (0.06%)
+2025-12-08 01:15:55 - system - INFO - supertrend_strategy.py:487 - enter_long - PID:9132 - ENTRY LONG @ 24159.85, Qty: 3, Bar: 3382
+2025-12-08 01:15:55 - system - INFO - supertrend_strategy.py:503 - enter_long - PID:9132 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:15:56 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:9132 - ENTRY @ 24159.85 | Bar: 3382 | 2024-07-17 16:00:00 | Qty: 3 | Reason: Supertrend Flip + Filters
+2025-12-08 01:15:56 - system - INFO - supertrend_strategy.py:554 - exit_full - PID:9132 - FULL EXIT (TrailStop) @ 24178.35, Qty: 3, PnL: 55.51, Equity: 20985.84
+2025-12-08 01:15:56 - system - INFO - supertrend_strategy.py:570 - exit_full - PID:9132 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:15:56 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:9132 - EXIT @ 24178.35 | Bar: 3390 | 2024-07-19 00:00:00 | Qty: 3 | Reason: TrailStop | PnL: Rs55.51 (0.08%)
+2025-12-08 01:15:56 - system - INFO - supertrend_strategy.py:487 - enter_long - PID:9132 - ENTRY LONG @ 24626.64, Qty: 2, Bar: 3461
+2025-12-08 01:15:56 - system - INFO - supertrend_strategy.py:503 - enter_long - PID:9132 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:15:56 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:9132 - ENTRY @ 24626.64 | Bar: 3461 | 2024-07-30 20:00:00 | Qty: 2 | Reason: Supertrend Flip + Filters
+2025-12-08 01:15:56 - system - INFO - supertrend_strategy.py:554 - exit_full - PID:9132 - FULL EXIT (TrailStop) @ 24626.64, Qty: 2, PnL: 0.00, Equity: 20985.84
+2025-12-08 01:15:56 - system - INFO - supertrend_strategy.py:570 - exit_full - PID:9132 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:15:56 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:9132 - EXIT @ 24626.64 | Bar: 3465 | 2024-07-31 12:00:00 | Qty: 2 | Reason: TrailStop | PnL: Rs0.00 (0.00%)
+2025-12-08 01:15:56 - system - INFO - supertrend_strategy.py:487 - enter_long - PID:9132 - ENTRY LONG @ 24366.36, Qty: 3, Bar: 3496
+2025-12-08 01:15:56 - system - INFO - supertrend_strategy.py:503 - enter_long - PID:9132 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:15:56 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:9132 - ENTRY @ 24366.36 | Bar: 3496 | 2024-08-05 16:00:00 | Qty: 3 | Reason: Supertrend Flip + Filters
+2025-12-08 01:15:56 - system - INFO - supertrend_strategy.py:554 - exit_full - PID:9132 - FULL EXIT (TrailStop) @ 24366.36, Qty: 3, PnL: 0.00, Equity: 20985.84
+2025-12-08 01:15:56 - system - INFO - supertrend_strategy.py:570 - exit_full - PID:9132 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:15:56 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:9132 - EXIT @ 24366.36 | Bar: 3497 | 2024-08-05 20:00:00 | Qty: 3 | Reason: TrailStop | PnL: Rs0.00 (0.00%)
+2025-12-08 01:15:56 - system - INFO - supertrend_strategy.py:487 - enter_long - PID:9132 - ENTRY LONG @ 25457.45, Qty: 2, Bar: 3717
+2025-12-08 01:15:56 - system - INFO - supertrend_strategy.py:503 - enter_long - PID:9132 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:15:56 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:9132 - ENTRY @ 25457.45 | Bar: 3717 | 2024-09-11 12:00:00 | Qty: 2 | Reason: Supertrend Flip + Filters
+2025-12-08 01:15:56 - system - INFO - supertrend_strategy.py:554 - exit_full - PID:9132 - FULL EXIT (TrailStop) @ 25457.45, Qty: 2, PnL: 0.00, Equity: 20985.84
+2025-12-08 01:15:56 - system - INFO - supertrend_strategy.py:570 - exit_full - PID:9132 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:15:56 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:9132 - EXIT @ 25457.45 | Bar: 3722 | 2024-09-12 08:00:00 | Qty: 2 | Reason: TrailStop | PnL: Rs0.00 (0.00%)
+2025-12-08 01:15:56 - system - INFO - supertrend_strategy.py:487 - enter_long - PID:9132 - ENTRY LONG @ 21670.76, Qty: 3, Bar: 5264
+2025-12-08 01:15:56 - system - INFO - supertrend_strategy.py:503 - enter_long - PID:9132 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:15:56 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:9132 - ENTRY @ 21670.76 | Bar: 5264 | 2025-05-27 08:00:00 | Qty: 3 | Reason: Supertrend Flip + Filters
+2025-12-08 01:15:56 - system - INFO - supertrend_strategy.py:554 - exit_full - PID:9132 - FULL EXIT (TrailStop) @ 21670.76, Qty: 3, PnL: 0.00, Equity: 20985.84
+2025-12-08 01:15:56 - system - INFO - supertrend_strategy.py:570 - exit_full - PID:9132 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:15:56 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:9132 - EXIT @ 21670.76 | Bar: 5267 | 2025-05-27 20:00:00 | Qty: 3 | Reason: TrailStop | PnL: Rs0.00 (0.00%)
+2025-12-08 01:15:56 - system - INFO - supertrend_strategy.py:487 - enter_long - PID:9132 - ENTRY LONG @ 19761.23, Qty: 3, Bar: 6082
+2025-12-08 01:15:56 - system - INFO - supertrend_strategy.py:503 - enter_long - PID:9132 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:15:56 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:9132 - ENTRY @ 19761.23 | Bar: 6082 | 2025-10-10 16:00:00 | Qty: 3 | Reason: Supertrend Flip + Filters
+2025-12-08 01:15:56 - system - INFO - supertrend_strategy.py:554 - exit_full - PID:9132 - FULL EXIT (TrailStop) @ 19681.52, Qty: 3, PnL: -239.14, Equity: 20746.82
+2025-12-08 01:15:56 - system - INFO - supertrend_strategy.py:570 - exit_full - PID:9132 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:15:56 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:9132 - EXIT @ 19681.52 | Bar: 6087 | 2025-10-11 12:00:00 | Qty: 3 | Reason: TrailStop | PnL: Rs-239.14 (-0.40%)
+2025-12-08 01:15:56 - system - INFO - supertrend_strategy.py:487 - enter_long - PID:9132 - ENTRY LONG @ 19686.76, Qty: 3, Bar: 6106
+2025-12-08 01:15:56 - system - INFO - supertrend_strategy.py:503 - enter_long - PID:9132 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:15:56 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:9132 - ENTRY @ 19686.76 | Bar: 6106 | 2025-10-14 16:00:00 | Qty: 3 | Reason: Supertrend Flip + Filters
+2025-12-08 01:15:56 - system - INFO - supertrend_strategy.py:554 - exit_full - PID:9132 - FULL EXIT (TrailStop) @ 19588.20, Qty: 3, PnL: -295.68, Equity: 20451.29
+2025-12-08 01:15:56 - system - INFO - supertrend_strategy.py:570 - exit_full - PID:9132 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:15:56 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:9132 - EXIT @ 19588.20 | Bar: 6113 | 2025-10-15 20:00:00 | Qty: 3 | Reason: TrailStop | PnL: Rs-295.68 (-0.50%)
+2025-12-08 01:15:56 - system - INFO - test_supertrend_backtest.py:457 - run_backtest - PID:9132 - 
+====================================================================================================
+2025-12-08 01:15:56 - system - INFO - test_supertrend_backtest.py:458 - run_backtest - PID:9132 - BACKTEST COMPLETE
+2025-12-08 01:15:56 - system - INFO - test_supertrend_backtest.py:459 - run_backtest - PID:9132 - ====================================================================================================
+2025-12-08 01:15:56 - system - INFO - test_supertrend_backtest.py:211 - export_to_csv - PID:9132 - Trades exported to backtest_trades_4h.csv
+2025-12-08 01:20:19 - system - DEBUG - logger.py:42 - setup_logging - PID:20492 - Logging is set up.
+2025-12-08 01:20:21 - system - INFO - supertrend_strategy.py:131 - __init__ - PID:20492 - SupertrendStrategy initialized with config: StrategyConfig(atr_period=10, supertrend_factor=3.0, start_date=datetime.datetime(2018, 1, 1, 0, 0), end_date=datetime.datetime(2069, 12, 31, 23, 59, 59), initial_atr_mult=2.0, trail_atr_mult=1.8, partial_exit_pct=40, take_profit_atr_mult=3.5, breakeven_atr_mult=0.6, breakeven_enabled=True, use_atr_confirm=True, atr_buffer_mult=0.15, use_volume_filter=False, vol_sma_len=20, vol_multiplier=0.5, use_rsi=False, rsi_len=14, rsi_upper=75, use_ema_trend=True, ema_fast=50, ema_slow=200, use_adx=True, adx_len=14, min_adx=18.0, max_drawdown_pct=20.0, drawdown_cooldown_bars=200, initial_capital=20000.0, qty_percent_of_equity=2.0, commission_pct=0.05, slippage=2, symbol='NSE:NIFTY 50', exchange='NFO', lot_size=50)
+2025-12-08 01:20:21 - system - INFO - supertrend_strategy.py:734 - main - PID:20492 - Fetching historical data from 2024-12-08 to 2025-12-08
+2025-12-08 01:20:21 - system - WARNING - supertrend_strategy.py:741 - main - PID:20492 - Broker authentication failed: 'NoneType' object has no attribute 'instruments'
+2025-12-08 01:20:21 - system - WARNING - supertrend_strategy.py:742 - main - PID:20492 - This is expected if .env file is not configured with Zerodha credentials
+2025-12-08 01:20:21 - system - WARNING - supertrend_strategy.py:743 - main - PID:20492 - For testing, please use: python strategy/test_supertrend_backtest.py
+2025-12-08 01:20:21 - system - WARNING - supertrend_strategy.py:744 - main - PID:20492 - Or configure your .env file with valid Zerodha API credentials
+2025-12-08 01:21:09 - system - DEBUG - logger.py:42 - setup_logging - PID:9568 - Logging is set up.
+2025-12-08 01:21:10 - system - INFO - supertrend_strategy.py:131 - __init__ - PID:9568 - SupertrendStrategy initialized with config: StrategyConfig(atr_period=10, supertrend_factor=3.0, start_date=datetime.datetime(2018, 1, 1, 0, 0), end_date=datetime.datetime(2069, 12, 31, 23, 59, 59), initial_atr_mult=2.0, trail_atr_mult=1.8, partial_exit_pct=40, take_profit_atr_mult=3.5, breakeven_atr_mult=0.6, breakeven_enabled=True, use_atr_confirm=True, atr_buffer_mult=0.15, use_volume_filter=False, vol_sma_len=20, vol_multiplier=0.5, use_rsi=False, rsi_len=14, rsi_upper=75, use_ema_trend=True, ema_fast=50, ema_slow=200, use_adx=True, adx_len=14, min_adx=18.0, max_drawdown_pct=20.0, drawdown_cooldown_bars=200, initial_capital=20000.0, qty_percent_of_equity=2.0, commission_pct=0.05, slippage=2, symbol='NSE:NIFTY 50', exchange='NFO', lot_size=50)
+2025-12-08 01:21:10 - system - INFO - supertrend_strategy.py:734 - main - PID:9568 - Fetching historical data from 2024-12-08 to 2025-12-08
+2025-12-08 01:21:10 - system - WARNING - supertrend_strategy.py:741 - main - PID:9568 - Broker authentication failed: 'NoneType' object has no attribute 'instruments'
+2025-12-08 01:21:10 - system - WARNING - supertrend_strategy.py:742 - main - PID:9568 - This is expected if .env file is not configured with Zerodha credentials
+2025-12-08 01:21:10 - system - WARNING - supertrend_strategy.py:743 - main - PID:9568 - For testing, please use: python strategy/test_supertrend_backtest.py
+2025-12-08 01:21:10 - system - WARNING - supertrend_strategy.py:744 - main - PID:9568 - Or configure your .env file with valid Zerodha API credentials
+2025-12-08 01:22:18 - system - DEBUG - logger.py:42 - setup_logging - PID:11384 - Logging is set up.
+2025-12-08 01:22:18 - system - INFO - test_supertrend_backtest.py:382 - run_backtest - PID:11384 - Initializing Zerodha broker...
+2025-12-08 01:22:20 - system - INFO - supertrend_strategy.py:131 - __init__ - PID:11384 - SupertrendStrategy initialized with config: StrategyConfig(atr_period=10, supertrend_factor=3.0, start_date=datetime.datetime(2023, 1, 1, 0, 0), end_date=datetime.datetime(2025, 12, 8, 1, 22, 20, 521464), initial_atr_mult=2.0, trail_atr_mult=1.8, partial_exit_pct=40, take_profit_atr_mult=3.5, breakeven_atr_mult=0.6, breakeven_enabled=True, use_atr_confirm=True, atr_buffer_mult=0.15, use_volume_filter=False, vol_sma_len=20, vol_multiplier=0.5, use_rsi=False, rsi_len=14, rsi_upper=75, use_ema_trend=True, ema_fast=50, ema_slow=200, use_adx=True, adx_len=14, min_adx=18.0, max_drawdown_pct=20.0, drawdown_cooldown_bars=200, initial_capital=20000.0, qty_percent_of_equity=2.0, commission_pct=0.05, slippage=2, symbol='NSE:HDFCBANK', exchange='NSE', lot_size=1)
+2025-12-08 01:22:20 - system - INFO - test_supertrend_backtest.py:256 - fetch_4hour_data - PID:11384 - Fetching historical data for NSE:HDFCBANK from 2023-01-01 to 2025-12-08
+2025-12-08 01:22:20 - system - INFO - test_supertrend_backtest.py:257 - fetch_4hour_data - PID:11384 - Fetching 1-hour data (will resample to 4-hour timeframe)...
+2025-12-08 01:22:20 - system - ERROR - test_supertrend_backtest.py:352 - fetch_4hour_data - PID:11384 - Error fetching data: 'NoneType' object has no attribute 'instruments'
+Traceback (most recent call last):
+  File "D:\Trading\trading-algo-main\trading-algo-main\strategy\test_supertrend_backtest.py", line 260, in fetch_4hour_data
+    broker.download_instruments()
+  File "D:\Trading\trading-algo-main\trading-algo-main\brokers\core\gateway.py", line 175, in download_instruments
+    self.driver.download_instruments()
+  File "D:\Trading\trading-algo-main\trading-algo-main\brokers\integrations\zerodha\driver.py", line 371, in download_instruments
+    df = pd.DataFrame(self._kite.instruments())
+                      ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'instruments'
+2025-12-08 01:22:20 - system - WARNING - test_supertrend_backtest.py:354 - fetch_4hour_data - PID:11384 - Using sample data for demonstration
+2025-12-08 01:22:20 - system - INFO - test_supertrend_backtest.py:435 - run_backtest - PID:11384 - 
+====================================================================================================
+2025-12-08 01:22:20 - system - INFO - test_supertrend_backtest.py:436 - run_backtest - PID:11384 - STARTING BACKTEST
+2025-12-08 01:22:20 - system - INFO - test_supertrend_backtest.py:437 - run_backtest - PID:11384 - ====================================================================================================
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:487 - enter_long - PID:11384 - ENTRY LONG @ 19899.12, Qty: 2, Bar: 209
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:503 - enter_long - PID:11384 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:22:22 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:11384 - ENTRY @ 19899.12 | Bar: 209 | 2023-02-04 20:00:00 | Qty: 2 | Reason: Supertrend Flip + Filters
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:554 - exit_full - PID:11384 - FULL EXIT (TrailStop) @ 20002.22, Qty: 2, PnL: 206.21, Equity: 20206.11
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:570 - exit_full - PID:11384 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:22:22 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:11384 - EXIT @ 20002.22 | Bar: 218 | 2023-02-06 08:00:00 | Qty: 2 | Reason: TrailStop | PnL: Rs206.21 (0.52%)
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:487 - enter_long - PID:11384 - ENTRY LONG @ 21036.57, Qty: 3, Bar: 1000
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:503 - enter_long - PID:11384 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:22:22 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:11384 - ENTRY @ 21036.57 | Bar: 1000 | 2023-06-16 16:00:00 | Qty: 3 | Reason: Supertrend Flip + Filters
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:554 - exit_full - PID:11384 - FULL EXIT (TrailStop) @ 21036.57, Qty: 3, PnL: 0.00, Equity: 20206.11
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:570 - exit_full - PID:11384 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:22:22 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:11384 - EXIT @ 21036.57 | Bar: 1003 | 2023-06-17 04:00:00 | Qty: 3 | Reason: TrailStop | PnL: Rs0.00 (0.00%)
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:487 - enter_long - PID:11384 - ENTRY LONG @ 21687.86, Qty: 3, Bar: 1045
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:503 - enter_long - PID:11384 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:22:22 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:11384 - ENTRY @ 21687.86 | Bar: 1045 | 2023-06-24 04:00:00 | Qty: 3 | Reason: Supertrend Flip + Filters
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:554 - exit_full - PID:11384 - FULL EXIT (TrailStop) @ 21687.86, Qty: 3, PnL: 0.00, Equity: 20206.11
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:570 - exit_full - PID:11384 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:22:22 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:11384 - EXIT @ 21687.86 | Bar: 1047 | 2023-06-24 12:00:00 | Qty: 3 | Reason: TrailStop | PnL: Rs0.00 (0.00%)
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:487 - enter_long - PID:11384 - ENTRY LONG @ 22345.96, Qty: 2, Bar: 1157
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:503 - enter_long - PID:11384 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:22:22 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:11384 - ENTRY @ 22345.96 | Bar: 1157 | 2023-07-12 20:00:00 | Qty: 2 | Reason: Supertrend Flip + Filters
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:554 - exit_full - PID:11384 - FULL EXIT (TrailStop) @ 22345.96, Qty: 2, PnL: 0.00, Equity: 20206.11
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:570 - exit_full - PID:11384 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:22:22 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:11384 - EXIT @ 22345.96 | Bar: 1160 | 2023-07-13 08:00:00 | Qty: 2 | Reason: TrailStop | PnL: Rs0.00 (0.00%)
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:487 - enter_long - PID:11384 - ENTRY LONG @ 22596.63, Qty: 3, Bar: 1333
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:503 - enter_long - PID:11384 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:22:22 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:11384 - ENTRY @ 22596.63 | Bar: 1333 | 2023-08-11 04:00:00 | Qty: 3 | Reason: Supertrend Flip + Filters
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:554 - exit_full - PID:11384 - FULL EXIT (TrailStop) @ 22596.63, Qty: 3, PnL: 0.00, Equity: 20206.11
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:570 - exit_full - PID:11384 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:22:22 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:11384 - EXIT @ 22596.63 | Bar: 1334 | 2023-08-11 08:00:00 | Qty: 3 | Reason: TrailStop | PnL: Rs0.00 (0.00%)
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:487 - enter_long - PID:11384 - ENTRY LONG @ 23782.31, Qty: 2, Bar: 1520
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:503 - enter_long - PID:11384 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:22:22 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:11384 - ENTRY @ 23782.31 | Bar: 1520 | 2023-09-11 08:00:00 | Qty: 2 | Reason: Supertrend Flip + Filters
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:554 - exit_full - PID:11384 - FULL EXIT (TrailStop) @ 23782.31, Qty: 2, PnL: 0.00, Equity: 20206.11
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:570 - exit_full - PID:11384 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:22:22 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:11384 - EXIT @ 23782.31 | Bar: 1523 | 2023-09-11 20:00:00 | Qty: 2 | Reason: TrailStop | PnL: Rs0.00 (0.00%)
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:487 - enter_long - PID:11384 - ENTRY LONG @ 23287.57, Qty: 3, Bar: 1615
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:503 - enter_long - PID:11384 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:22:22 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:11384 - ENTRY @ 23287.57 | Bar: 1615 | 2023-09-27 04:00:00 | Qty: 3 | Reason: Supertrend Flip + Filters
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:554 - exit_full - PID:11384 - FULL EXIT (TrailStop) @ 23287.57, Qty: 3, PnL: 0.00, Equity: 20206.11
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:570 - exit_full - PID:11384 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:22:22 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:11384 - EXIT @ 23287.57 | Bar: 1616 | 2023-09-27 08:00:00 | Qty: 3 | Reason: TrailStop | PnL: Rs0.00 (0.00%)
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:487 - enter_long - PID:11384 - ENTRY LONG @ 23965.11, Qty: 3, Bar: 1677
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:503 - enter_long - PID:11384 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:22:22 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:11384 - ENTRY @ 23965.11 | Bar: 1677 | 2023-10-07 12:00:00 | Qty: 3 | Reason: Supertrend Flip + Filters
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:554 - exit_full - PID:11384 - FULL EXIT (TrailStop) @ 23965.11, Qty: 3, PnL: 0.00, Equity: 20206.11
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:570 - exit_full - PID:11384 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:22:22 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:11384 - EXIT @ 23965.11 | Bar: 1681 | 2023-10-08 04:00:00 | Qty: 3 | Reason: TrailStop | PnL: Rs0.00 (0.00%)
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:487 - enter_long - PID:11384 - ENTRY LONG @ 24425.75, Qty: 3, Bar: 1746
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:503 - enter_long - PID:11384 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:22:22 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:11384 - ENTRY @ 24425.75 | Bar: 1746 | 2023-10-19 00:00:00 | Qty: 3 | Reason: Supertrend Flip + Filters
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:554 - exit_full - PID:11384 - FULL EXIT (TrailStop) @ 24425.75, Qty: 3, PnL: 0.00, Equity: 20206.11
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:570 - exit_full - PID:11384 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:22:22 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:11384 - EXIT @ 24425.75 | Bar: 1750 | 2023-10-19 16:00:00 | Qty: 3 | Reason: TrailStop | PnL: Rs0.00 (0.00%)
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:487 - enter_long - PID:11384 - ENTRY LONG @ 24566.20, Qty: 2, Bar: 1759
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:503 - enter_long - PID:11384 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:22:22 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:11384 - ENTRY @ 24566.20 | Bar: 1759 | 2023-10-21 04:00:00 | Qty: 2 | Reason: Supertrend Flip + Filters
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:554 - exit_full - PID:11384 - FULL EXIT (TrailStop) @ 24587.02, Qty: 2, PnL: 41.64, Equity: 20247.73
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:570 - exit_full - PID:11384 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:22:22 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:11384 - EXIT @ 24587.02 | Bar: 1764 | 2023-10-22 00:00:00 | Qty: 2 | Reason: TrailStop | PnL: Rs41.64 (0.08%)
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:487 - enter_long - PID:11384 - ENTRY LONG @ 24075.13, Qty: 3, Bar: 1832
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:503 - enter_long - PID:11384 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:22:22 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:11384 - ENTRY @ 24075.13 | Bar: 1832 | 2023-11-02 08:00:00 | Qty: 3 | Reason: Supertrend Flip + Filters
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:554 - exit_full - PID:11384 - FULL EXIT (TrailStop) @ 24075.13, Qty: 3, PnL: 0.00, Equity: 20247.73
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:570 - exit_full - PID:11384 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:22:22 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:11384 - EXIT @ 24075.13 | Bar: 1834 | 2023-11-02 16:00:00 | Qty: 3 | Reason: TrailStop | PnL: Rs0.00 (0.00%)
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:487 - enter_long - PID:11384 - ENTRY LONG @ 24160.98, Qty: 3, Bar: 2034
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:503 - enter_long - PID:11384 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:22:22 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:11384 - ENTRY @ 24160.98 | Bar: 2034 | 2023-12-06 00:00:00 | Qty: 3 | Reason: Supertrend Flip + Filters
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:554 - exit_full - PID:11384 - FULL EXIT (TrailStop) @ 24201.47, Qty: 3, PnL: 121.49, Equity: 20369.15
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:570 - exit_full - PID:11384 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:22:22 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:11384 - EXIT @ 24201.47 | Bar: 2039 | 2023-12-06 20:00:00 | Qty: 3 | Reason: TrailStop | PnL: Rs121.49 (0.17%)
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:487 - enter_long - PID:11384 - ENTRY LONG @ 24297.21, Qty: 4, Bar: 2619
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:503 - enter_long - PID:11384 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:22:22 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:11384 - ENTRY @ 24297.21 | Bar: 2619 | 2024-03-12 12:00:00 | Qty: 4 | Reason: Supertrend Flip + Filters
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:525 - exit_partial - PID:11384 - PARTIAL EXIT (TP) @ 24484.81, Qty: 1, Remaining: 3, PnL: 187.60
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:541 - exit_partial - PID:11384 - Partial exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:22:22 - system - INFO - test_supertrend_backtest.py:80 - add_partial_exit - PID:11384 - PARTIAL EXIT @ 24484.81 | Bar: 2624 | Qty: 1 | PnL: Rs187.60 (0.77%)
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:554 - exit_full - PID:11384 - FULL EXIT (TrailStop) @ 24467.23, Qty: 3, PnL: 510.07, Equity: 21066.47
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:570 - exit_full - PID:11384 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:22:22 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:11384 - EXIT @ 24467.23 | Bar: 2629 | 2024-03-14 04:00:00 | Qty: 3 | Reason: TrailStop | PnL: Rs510.07 (0.70%)
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:487 - enter_long - PID:11384 - ENTRY LONG @ 24695.26, Qty: 3, Bar: 2655
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:503 - enter_long - PID:11384 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:22:22 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:11384 - ENTRY @ 24695.26 | Bar: 2655 | 2024-03-18 12:00:00 | Qty: 3 | Reason: Supertrend Flip + Filters
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:554 - exit_full - PID:11384 - FULL EXIT (TrailStop) @ 24695.26, Qty: 3, PnL: 0.00, Equity: 21066.47
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:570 - exit_full - PID:11384 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:22:22 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:11384 - EXIT @ 24695.26 | Bar: 2660 | 2024-03-19 08:00:00 | Qty: 3 | Reason: TrailStop | PnL: Rs0.00 (0.00%)
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:487 - enter_long - PID:11384 - ENTRY LONG @ 25496.71, Qty: 3, Bar: 2751
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:503 - enter_long - PID:11384 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:22:22 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:11384 - ENTRY @ 25496.71 | Bar: 2751 | 2024-04-03 12:00:00 | Qty: 3 | Reason: Supertrend Flip + Filters
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:554 - exit_full - PID:11384 - FULL EXIT (TrailStop) @ 25437.25, Qty: 3, PnL: -178.37, Equity: 20888.19
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:570 - exit_full - PID:11384 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:22:22 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:11384 - EXIT @ 25437.25 | Bar: 2755 | 2024-04-04 04:00:00 | Qty: 3 | Reason: TrailStop | PnL: Rs-178.37 (-0.23%)
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:487 - enter_long - PID:11384 - ENTRY LONG @ 24964.04, Qty: 2, Bar: 2801
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:503 - enter_long - PID:11384 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:22:22 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:11384 - ENTRY @ 24964.04 | Bar: 2801 | 2024-04-11 20:00:00 | Qty: 2 | Reason: Supertrend Flip + Filters
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:554 - exit_full - PID:11384 - FULL EXIT (TrailStop) @ 24964.04, Qty: 2, PnL: 0.00, Equity: 20888.19
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:570 - exit_full - PID:11384 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:22:22 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:11384 - EXIT @ 24964.04 | Bar: 2803 | 2024-04-12 04:00:00 | Qty: 2 | Reason: TrailStop | PnL: Rs0.00 (0.00%)
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:487 - enter_long - PID:11384 - ENTRY LONG @ 24935.25, Qty: 3, Bar: 2814
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:503 - enter_long - PID:11384 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:22:22 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:11384 - ENTRY @ 24935.25 | Bar: 2814 | 2024-04-14 00:00:00 | Qty: 3 | Reason: Supertrend Flip + Filters
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:554 - exit_full - PID:11384 - FULL EXIT (TrailStop) @ 24949.31, Qty: 3, PnL: 42.19, Equity: 20930.36
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:570 - exit_full - PID:11384 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:22:22 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:11384 - EXIT @ 24949.31 | Bar: 2819 | 2024-04-14 20:00:00 | Qty: 3 | Reason: TrailStop | PnL: Rs42.19 (0.06%)
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:487 - enter_long - PID:11384 - ENTRY LONG @ 24159.85, Qty: 3, Bar: 3382
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:503 - enter_long - PID:11384 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:22:22 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:11384 - ENTRY @ 24159.85 | Bar: 3382 | 2024-07-17 16:00:00 | Qty: 3 | Reason: Supertrend Flip + Filters
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:554 - exit_full - PID:11384 - FULL EXIT (TrailStop) @ 24178.35, Qty: 3, PnL: 55.51, Equity: 20985.84
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:570 - exit_full - PID:11384 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:22:22 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:11384 - EXIT @ 24178.35 | Bar: 3390 | 2024-07-19 00:00:00 | Qty: 3 | Reason: TrailStop | PnL: Rs55.51 (0.08%)
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:487 - enter_long - PID:11384 - ENTRY LONG @ 24626.64, Qty: 2, Bar: 3461
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:503 - enter_long - PID:11384 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:22:22 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:11384 - ENTRY @ 24626.64 | Bar: 3461 | 2024-07-30 20:00:00 | Qty: 2 | Reason: Supertrend Flip + Filters
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:554 - exit_full - PID:11384 - FULL EXIT (TrailStop) @ 24626.64, Qty: 2, PnL: 0.00, Equity: 20985.84
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:570 - exit_full - PID:11384 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:22:22 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:11384 - EXIT @ 24626.64 | Bar: 3465 | 2024-07-31 12:00:00 | Qty: 2 | Reason: TrailStop | PnL: Rs0.00 (0.00%)
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:487 - enter_long - PID:11384 - ENTRY LONG @ 24366.36, Qty: 3, Bar: 3496
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:503 - enter_long - PID:11384 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:22:22 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:11384 - ENTRY @ 24366.36 | Bar: 3496 | 2024-08-05 16:00:00 | Qty: 3 | Reason: Supertrend Flip + Filters
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:554 - exit_full - PID:11384 - FULL EXIT (TrailStop) @ 24366.36, Qty: 3, PnL: 0.00, Equity: 20985.84
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:570 - exit_full - PID:11384 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:22:22 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:11384 - EXIT @ 24366.36 | Bar: 3497 | 2024-08-05 20:00:00 | Qty: 3 | Reason: TrailStop | PnL: Rs0.00 (0.00%)
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:487 - enter_long - PID:11384 - ENTRY LONG @ 25457.45, Qty: 2, Bar: 3717
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:503 - enter_long - PID:11384 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:22:22 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:11384 - ENTRY @ 25457.45 | Bar: 3717 | 2024-09-11 12:00:00 | Qty: 2 | Reason: Supertrend Flip + Filters
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:554 - exit_full - PID:11384 - FULL EXIT (TrailStop) @ 25457.45, Qty: 2, PnL: 0.00, Equity: 20985.84
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:570 - exit_full - PID:11384 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:22:22 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:11384 - EXIT @ 25457.45 | Bar: 3722 | 2024-09-12 08:00:00 | Qty: 2 | Reason: TrailStop | PnL: Rs0.00 (0.00%)
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:487 - enter_long - PID:11384 - ENTRY LONG @ 21670.76, Qty: 3, Bar: 5264
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:503 - enter_long - PID:11384 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:22:22 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:11384 - ENTRY @ 21670.76 | Bar: 5264 | 2025-05-27 08:00:00 | Qty: 3 | Reason: Supertrend Flip + Filters
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:554 - exit_full - PID:11384 - FULL EXIT (TrailStop) @ 21670.76, Qty: 3, PnL: 0.00, Equity: 20985.84
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:570 - exit_full - PID:11384 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:22:22 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:11384 - EXIT @ 21670.76 | Bar: 5267 | 2025-05-27 20:00:00 | Qty: 3 | Reason: TrailStop | PnL: Rs0.00 (0.00%)
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:487 - enter_long - PID:11384 - ENTRY LONG @ 19761.23, Qty: 3, Bar: 6082
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:503 - enter_long - PID:11384 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:22:22 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:11384 - ENTRY @ 19761.23 | Bar: 6082 | 2025-10-10 16:00:00 | Qty: 3 | Reason: Supertrend Flip + Filters
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:554 - exit_full - PID:11384 - FULL EXIT (TrailStop) @ 19681.52, Qty: 3, PnL: -239.14, Equity: 20746.82
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:570 - exit_full - PID:11384 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:22:22 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:11384 - EXIT @ 19681.52 | Bar: 6087 | 2025-10-11 12:00:00 | Qty: 3 | Reason: TrailStop | PnL: Rs-239.14 (-0.40%)
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:487 - enter_long - PID:11384 - ENTRY LONG @ 19686.76, Qty: 3, Bar: 6106
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:503 - enter_long - PID:11384 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:22:22 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:11384 - ENTRY @ 19686.76 | Bar: 6106 | 2025-10-14 16:00:00 | Qty: 3 | Reason: Supertrend Flip + Filters
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:554 - exit_full - PID:11384 - FULL EXIT (TrailStop) @ 19588.20, Qty: 3, PnL: -295.68, Equity: 20451.29
+2025-12-08 01:22:22 - system - INFO - supertrend_strategy.py:570 - exit_full - PID:11384 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:22:22 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:11384 - EXIT @ 19588.20 | Bar: 6113 | 2025-10-15 20:00:00 | Qty: 3 | Reason: TrailStop | PnL: Rs-295.68 (-0.50%)
+2025-12-08 01:22:22 - system - INFO - test_supertrend_backtest.py:457 - run_backtest - PID:11384 - 
+====================================================================================================
+2025-12-08 01:22:22 - system - INFO - test_supertrend_backtest.py:458 - run_backtest - PID:11384 - BACKTEST COMPLETE
+2025-12-08 01:22:22 - system - INFO - test_supertrend_backtest.py:459 - run_backtest - PID:11384 - ====================================================================================================
+2025-12-08 01:22:22 - system - INFO - test_supertrend_backtest.py:211 - export_to_csv - PID:11384 - Trades exported to backtest_trades_4h.csv
+2025-12-08 01:26:26 - system - DEBUG - logger.py:42 - setup_logging - PID:16404 - Logging is set up.
+2025-12-08 01:26:27 - system - INFO - supertrend_strategy.py:131 - __init__ - PID:16404 - SupertrendStrategy initialized with config: StrategyConfig(atr_period=10, supertrend_factor=3.0, start_date=datetime.datetime(2018, 1, 1, 0, 0), end_date=datetime.datetime(2069, 12, 31, 23, 59, 59), initial_atr_mult=2.0, trail_atr_mult=1.8, partial_exit_pct=40, take_profit_atr_mult=3.5, breakeven_atr_mult=0.6, breakeven_enabled=True, use_atr_confirm=True, atr_buffer_mult=0.15, use_volume_filter=False, vol_sma_len=20, vol_multiplier=0.5, use_rsi=False, rsi_len=14, rsi_upper=75, use_ema_trend=True, ema_fast=50, ema_slow=200, use_adx=True, adx_len=14, min_adx=18.0, max_drawdown_pct=20.0, drawdown_cooldown_bars=200, initial_capital=20000.0, qty_percent_of_equity=2.0, commission_pct=0.05, slippage=2, symbol='NSE:NIFTY 50', exchange='NFO', lot_size=50)
+2025-12-08 01:26:27 - system - INFO - supertrend_strategy.py:734 - main - PID:16404 - Fetching historical data from 2024-12-08 to 2025-12-08
+2025-12-08 01:26:27 - system - WARNING - supertrend_strategy.py:741 - main - PID:16404 - Broker authentication failed: 'NoneType' object has no attribute 'instruments'
+2025-12-08 01:26:27 - system - WARNING - supertrend_strategy.py:742 - main - PID:16404 - This is expected if .env file is not configured with Zerodha credentials
+2025-12-08 01:26:27 - system - WARNING - supertrend_strategy.py:743 - main - PID:16404 - For testing, please use: python strategy/test_supertrend_backtest.py
+2025-12-08 01:26:27 - system - WARNING - supertrend_strategy.py:744 - main - PID:16404 - Or configure your .env file with valid Zerodha API credentials
+2025-12-08 01:28:37 - system - DEBUG - logger.py:42 - setup_logging - PID:16148 - Logging is set up.
+2025-12-08 01:28:37 - system - INFO - test_supertrend_backtest.py:382 - run_backtest - PID:16148 - Initializing Zerodha broker...
+2025-12-08 01:28:37 - system - INFO - supertrend_strategy.py:131 - __init__ - PID:16148 - SupertrendStrategy initialized with config: StrategyConfig(atr_period=10, supertrend_factor=3.0, start_date=datetime.datetime(2023, 1, 1, 0, 0), end_date=datetime.datetime(2025, 12, 8, 1, 28, 37, 649331), initial_atr_mult=2.0, trail_atr_mult=1.8, partial_exit_pct=40, take_profit_atr_mult=3.5, breakeven_atr_mult=0.6, breakeven_enabled=True, use_atr_confirm=True, atr_buffer_mult=0.15, use_volume_filter=False, vol_sma_len=20, vol_multiplier=0.5, use_rsi=False, rsi_len=14, rsi_upper=75, use_ema_trend=True, ema_fast=50, ema_slow=200, use_adx=True, adx_len=14, min_adx=18.0, max_drawdown_pct=20.0, drawdown_cooldown_bars=200, initial_capital=20000.0, qty_percent_of_equity=2.0, commission_pct=0.05, slippage=2, symbol='NSE:HDFCBANK', exchange='NSE', lot_size=1)
+2025-12-08 01:28:37 - system - INFO - test_supertrend_backtest.py:256 - fetch_4hour_data - PID:16148 - Fetching historical data for NSE:HDFCBANK from 2023-01-01 to 2025-12-08
+2025-12-08 01:28:37 - system - INFO - test_supertrend_backtest.py:257 - fetch_4hour_data - PID:16148 - Fetching 1-hour data (will resample to 4-hour timeframe)...
+2025-12-08 01:28:37 - system - ERROR - test_supertrend_backtest.py:352 - fetch_4hour_data - PID:16148 - Error fetching data: 'NoneType' object has no attribute 'instruments'
+Traceback (most recent call last):
+  File "D:\Trading\trading-algo-main\trading-algo-main\strategy\test_supertrend_backtest.py", line 260, in fetch_4hour_data
+    broker.download_instruments()
+  File "D:\Trading\trading-algo-main\trading-algo-main\brokers\core\gateway.py", line 175, in download_instruments
+    self.driver.download_instruments()
+  File "D:\Trading\trading-algo-main\trading-algo-main\brokers\integrations\zerodha\driver.py", line 371, in download_instruments
+    df = pd.DataFrame(self._kite.instruments())
+                      ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'instruments'
+2025-12-08 01:28:37 - system - WARNING - test_supertrend_backtest.py:354 - fetch_4hour_data - PID:16148 - Using sample data for demonstration
+2025-12-08 01:28:37 - system - INFO - test_supertrend_backtest.py:435 - run_backtest - PID:16148 - 
+====================================================================================================
+2025-12-08 01:28:37 - system - INFO - test_supertrend_backtest.py:436 - run_backtest - PID:16148 - STARTING BACKTEST
+2025-12-08 01:28:37 - system - INFO - test_supertrend_backtest.py:437 - run_backtest - PID:16148 - ====================================================================================================
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:487 - enter_long - PID:16148 - ENTRY LONG @ 19899.12, Qty: 2, Bar: 209
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:503 - enter_long - PID:16148 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:28:39 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:16148 - ENTRY @ 19899.12 | Bar: 209 | 2023-02-04 20:00:00 | Qty: 2 | Reason: Supertrend Flip + Filters
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:554 - exit_full - PID:16148 - FULL EXIT (TrailStop) @ 20002.22, Qty: 2, PnL: 206.21, Equity: 20206.11
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:570 - exit_full - PID:16148 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:28:39 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:16148 - EXIT @ 20002.22 | Bar: 218 | 2023-02-06 08:00:00 | Qty: 2 | Reason: TrailStop | PnL: Rs206.21 (0.52%)
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:487 - enter_long - PID:16148 - ENTRY LONG @ 21036.57, Qty: 3, Bar: 1000
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:503 - enter_long - PID:16148 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:28:39 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:16148 - ENTRY @ 21036.57 | Bar: 1000 | 2023-06-16 16:00:00 | Qty: 3 | Reason: Supertrend Flip + Filters
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:554 - exit_full - PID:16148 - FULL EXIT (TrailStop) @ 21036.57, Qty: 3, PnL: 0.00, Equity: 20206.11
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:570 - exit_full - PID:16148 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:28:39 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:16148 - EXIT @ 21036.57 | Bar: 1003 | 2023-06-17 04:00:00 | Qty: 3 | Reason: TrailStop | PnL: Rs0.00 (0.00%)
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:487 - enter_long - PID:16148 - ENTRY LONG @ 21687.86, Qty: 3, Bar: 1045
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:503 - enter_long - PID:16148 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:28:39 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:16148 - ENTRY @ 21687.86 | Bar: 1045 | 2023-06-24 04:00:00 | Qty: 3 | Reason: Supertrend Flip + Filters
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:554 - exit_full - PID:16148 - FULL EXIT (TrailStop) @ 21687.86, Qty: 3, PnL: 0.00, Equity: 20206.11
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:570 - exit_full - PID:16148 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:28:39 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:16148 - EXIT @ 21687.86 | Bar: 1047 | 2023-06-24 12:00:00 | Qty: 3 | Reason: TrailStop | PnL: Rs0.00 (0.00%)
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:487 - enter_long - PID:16148 - ENTRY LONG @ 22345.96, Qty: 2, Bar: 1157
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:503 - enter_long - PID:16148 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:28:39 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:16148 - ENTRY @ 22345.96 | Bar: 1157 | 2023-07-12 20:00:00 | Qty: 2 | Reason: Supertrend Flip + Filters
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:554 - exit_full - PID:16148 - FULL EXIT (TrailStop) @ 22345.96, Qty: 2, PnL: 0.00, Equity: 20206.11
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:570 - exit_full - PID:16148 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:28:39 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:16148 - EXIT @ 22345.96 | Bar: 1160 | 2023-07-13 08:00:00 | Qty: 2 | Reason: TrailStop | PnL: Rs0.00 (0.00%)
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:487 - enter_long - PID:16148 - ENTRY LONG @ 22596.63, Qty: 3, Bar: 1333
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:503 - enter_long - PID:16148 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:28:39 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:16148 - ENTRY @ 22596.63 | Bar: 1333 | 2023-08-11 04:00:00 | Qty: 3 | Reason: Supertrend Flip + Filters
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:554 - exit_full - PID:16148 - FULL EXIT (TrailStop) @ 22596.63, Qty: 3, PnL: 0.00, Equity: 20206.11
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:570 - exit_full - PID:16148 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:28:39 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:16148 - EXIT @ 22596.63 | Bar: 1334 | 2023-08-11 08:00:00 | Qty: 3 | Reason: TrailStop | PnL: Rs0.00 (0.00%)
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:487 - enter_long - PID:16148 - ENTRY LONG @ 23782.31, Qty: 2, Bar: 1520
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:503 - enter_long - PID:16148 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:28:39 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:16148 - ENTRY @ 23782.31 | Bar: 1520 | 2023-09-11 08:00:00 | Qty: 2 | Reason: Supertrend Flip + Filters
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:554 - exit_full - PID:16148 - FULL EXIT (TrailStop) @ 23782.31, Qty: 2, PnL: 0.00, Equity: 20206.11
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:570 - exit_full - PID:16148 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:28:39 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:16148 - EXIT @ 23782.31 | Bar: 1523 | 2023-09-11 20:00:00 | Qty: 2 | Reason: TrailStop | PnL: Rs0.00 (0.00%)
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:487 - enter_long - PID:16148 - ENTRY LONG @ 23287.57, Qty: 3, Bar: 1615
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:503 - enter_long - PID:16148 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:28:39 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:16148 - ENTRY @ 23287.57 | Bar: 1615 | 2023-09-27 04:00:00 | Qty: 3 | Reason: Supertrend Flip + Filters
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:554 - exit_full - PID:16148 - FULL EXIT (TrailStop) @ 23287.57, Qty: 3, PnL: 0.00, Equity: 20206.11
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:570 - exit_full - PID:16148 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:28:39 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:16148 - EXIT @ 23287.57 | Bar: 1616 | 2023-09-27 08:00:00 | Qty: 3 | Reason: TrailStop | PnL: Rs0.00 (0.00%)
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:487 - enter_long - PID:16148 - ENTRY LONG @ 23965.11, Qty: 3, Bar: 1677
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:503 - enter_long - PID:16148 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:28:39 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:16148 - ENTRY @ 23965.11 | Bar: 1677 | 2023-10-07 12:00:00 | Qty: 3 | Reason: Supertrend Flip + Filters
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:554 - exit_full - PID:16148 - FULL EXIT (TrailStop) @ 23965.11, Qty: 3, PnL: 0.00, Equity: 20206.11
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:570 - exit_full - PID:16148 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:28:39 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:16148 - EXIT @ 23965.11 | Bar: 1681 | 2023-10-08 04:00:00 | Qty: 3 | Reason: TrailStop | PnL: Rs0.00 (0.00%)
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:487 - enter_long - PID:16148 - ENTRY LONG @ 24425.75, Qty: 3, Bar: 1746
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:503 - enter_long - PID:16148 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:28:39 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:16148 - ENTRY @ 24425.75 | Bar: 1746 | 2023-10-19 00:00:00 | Qty: 3 | Reason: Supertrend Flip + Filters
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:554 - exit_full - PID:16148 - FULL EXIT (TrailStop) @ 24425.75, Qty: 3, PnL: 0.00, Equity: 20206.11
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:570 - exit_full - PID:16148 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:28:39 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:16148 - EXIT @ 24425.75 | Bar: 1750 | 2023-10-19 16:00:00 | Qty: 3 | Reason: TrailStop | PnL: Rs0.00 (0.00%)
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:487 - enter_long - PID:16148 - ENTRY LONG @ 24566.20, Qty: 2, Bar: 1759
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:503 - enter_long - PID:16148 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:28:39 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:16148 - ENTRY @ 24566.20 | Bar: 1759 | 2023-10-21 04:00:00 | Qty: 2 | Reason: Supertrend Flip + Filters
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:554 - exit_full - PID:16148 - FULL EXIT (TrailStop) @ 24587.02, Qty: 2, PnL: 41.64, Equity: 20247.73
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:570 - exit_full - PID:16148 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:28:39 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:16148 - EXIT @ 24587.02 | Bar: 1764 | 2023-10-22 00:00:00 | Qty: 2 | Reason: TrailStop | PnL: Rs41.64 (0.08%)
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:487 - enter_long - PID:16148 - ENTRY LONG @ 24075.13, Qty: 3, Bar: 1832
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:503 - enter_long - PID:16148 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:28:39 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:16148 - ENTRY @ 24075.13 | Bar: 1832 | 2023-11-02 08:00:00 | Qty: 3 | Reason: Supertrend Flip + Filters
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:554 - exit_full - PID:16148 - FULL EXIT (TrailStop) @ 24075.13, Qty: 3, PnL: 0.00, Equity: 20247.73
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:570 - exit_full - PID:16148 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:28:39 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:16148 - EXIT @ 24075.13 | Bar: 1834 | 2023-11-02 16:00:00 | Qty: 3 | Reason: TrailStop | PnL: Rs0.00 (0.00%)
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:487 - enter_long - PID:16148 - ENTRY LONG @ 24160.98, Qty: 3, Bar: 2034
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:503 - enter_long - PID:16148 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:28:39 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:16148 - ENTRY @ 24160.98 | Bar: 2034 | 2023-12-06 00:00:00 | Qty: 3 | Reason: Supertrend Flip + Filters
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:554 - exit_full - PID:16148 - FULL EXIT (TrailStop) @ 24201.47, Qty: 3, PnL: 121.49, Equity: 20369.15
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:570 - exit_full - PID:16148 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:28:39 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:16148 - EXIT @ 24201.47 | Bar: 2039 | 2023-12-06 20:00:00 | Qty: 3 | Reason: TrailStop | PnL: Rs121.49 (0.17%)
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:487 - enter_long - PID:16148 - ENTRY LONG @ 24297.21, Qty: 4, Bar: 2619
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:503 - enter_long - PID:16148 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:28:39 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:16148 - ENTRY @ 24297.21 | Bar: 2619 | 2024-03-12 12:00:00 | Qty: 4 | Reason: Supertrend Flip + Filters
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:525 - exit_partial - PID:16148 - PARTIAL EXIT (TP) @ 24484.81, Qty: 1, Remaining: 3, PnL: 187.60
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:541 - exit_partial - PID:16148 - Partial exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:28:39 - system - INFO - test_supertrend_backtest.py:80 - add_partial_exit - PID:16148 - PARTIAL EXIT @ 24484.81 | Bar: 2624 | Qty: 1 | PnL: Rs187.60 (0.77%)
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:554 - exit_full - PID:16148 - FULL EXIT (TrailStop) @ 24467.23, Qty: 3, PnL: 510.07, Equity: 21066.47
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:570 - exit_full - PID:16148 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:28:39 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:16148 - EXIT @ 24467.23 | Bar: 2629 | 2024-03-14 04:00:00 | Qty: 3 | Reason: TrailStop | PnL: Rs510.07 (0.70%)
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:487 - enter_long - PID:16148 - ENTRY LONG @ 24695.26, Qty: 3, Bar: 2655
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:503 - enter_long - PID:16148 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:28:39 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:16148 - ENTRY @ 24695.26 | Bar: 2655 | 2024-03-18 12:00:00 | Qty: 3 | Reason: Supertrend Flip + Filters
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:554 - exit_full - PID:16148 - FULL EXIT (TrailStop) @ 24695.26, Qty: 3, PnL: 0.00, Equity: 21066.47
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:570 - exit_full - PID:16148 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:28:39 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:16148 - EXIT @ 24695.26 | Bar: 2660 | 2024-03-19 08:00:00 | Qty: 3 | Reason: TrailStop | PnL: Rs0.00 (0.00%)
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:487 - enter_long - PID:16148 - ENTRY LONG @ 25496.71, Qty: 3, Bar: 2751
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:503 - enter_long - PID:16148 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:28:39 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:16148 - ENTRY @ 25496.71 | Bar: 2751 | 2024-04-03 12:00:00 | Qty: 3 | Reason: Supertrend Flip + Filters
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:554 - exit_full - PID:16148 - FULL EXIT (TrailStop) @ 25437.25, Qty: 3, PnL: -178.37, Equity: 20888.19
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:570 - exit_full - PID:16148 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:28:39 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:16148 - EXIT @ 25437.25 | Bar: 2755 | 2024-04-04 04:00:00 | Qty: 3 | Reason: TrailStop | PnL: Rs-178.37 (-0.23%)
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:487 - enter_long - PID:16148 - ENTRY LONG @ 24964.04, Qty: 2, Bar: 2801
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:503 - enter_long - PID:16148 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:28:39 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:16148 - ENTRY @ 24964.04 | Bar: 2801 | 2024-04-11 20:00:00 | Qty: 2 | Reason: Supertrend Flip + Filters
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:554 - exit_full - PID:16148 - FULL EXIT (TrailStop) @ 24964.04, Qty: 2, PnL: 0.00, Equity: 20888.19
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:570 - exit_full - PID:16148 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:28:39 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:16148 - EXIT @ 24964.04 | Bar: 2803 | 2024-04-12 04:00:00 | Qty: 2 | Reason: TrailStop | PnL: Rs0.00 (0.00%)
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:487 - enter_long - PID:16148 - ENTRY LONG @ 24935.25, Qty: 3, Bar: 2814
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:503 - enter_long - PID:16148 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:28:39 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:16148 - ENTRY @ 24935.25 | Bar: 2814 | 2024-04-14 00:00:00 | Qty: 3 | Reason: Supertrend Flip + Filters
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:554 - exit_full - PID:16148 - FULL EXIT (TrailStop) @ 24949.31, Qty: 3, PnL: 42.19, Equity: 20930.36
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:570 - exit_full - PID:16148 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:28:39 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:16148 - EXIT @ 24949.31 | Bar: 2819 | 2024-04-14 20:00:00 | Qty: 3 | Reason: TrailStop | PnL: Rs42.19 (0.06%)
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:487 - enter_long - PID:16148 - ENTRY LONG @ 24159.85, Qty: 3, Bar: 3382
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:503 - enter_long - PID:16148 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:28:39 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:16148 - ENTRY @ 24159.85 | Bar: 3382 | 2024-07-17 16:00:00 | Qty: 3 | Reason: Supertrend Flip + Filters
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:554 - exit_full - PID:16148 - FULL EXIT (TrailStop) @ 24178.35, Qty: 3, PnL: 55.51, Equity: 20985.84
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:570 - exit_full - PID:16148 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:28:39 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:16148 - EXIT @ 24178.35 | Bar: 3390 | 2024-07-19 00:00:00 | Qty: 3 | Reason: TrailStop | PnL: Rs55.51 (0.08%)
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:487 - enter_long - PID:16148 - ENTRY LONG @ 24626.64, Qty: 2, Bar: 3461
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:503 - enter_long - PID:16148 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:28:39 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:16148 - ENTRY @ 24626.64 | Bar: 3461 | 2024-07-30 20:00:00 | Qty: 2 | Reason: Supertrend Flip + Filters
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:554 - exit_full - PID:16148 - FULL EXIT (TrailStop) @ 24626.64, Qty: 2, PnL: 0.00, Equity: 20985.84
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:570 - exit_full - PID:16148 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:28:39 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:16148 - EXIT @ 24626.64 | Bar: 3465 | 2024-07-31 12:00:00 | Qty: 2 | Reason: TrailStop | PnL: Rs0.00 (0.00%)
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:487 - enter_long - PID:16148 - ENTRY LONG @ 24366.36, Qty: 3, Bar: 3496
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:503 - enter_long - PID:16148 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:28:39 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:16148 - ENTRY @ 24366.36 | Bar: 3496 | 2024-08-05 16:00:00 | Qty: 3 | Reason: Supertrend Flip + Filters
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:554 - exit_full - PID:16148 - FULL EXIT (TrailStop) @ 24366.36, Qty: 3, PnL: 0.00, Equity: 20985.84
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:570 - exit_full - PID:16148 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:28:39 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:16148 - EXIT @ 24366.36 | Bar: 3497 | 2024-08-05 20:00:00 | Qty: 3 | Reason: TrailStop | PnL: Rs0.00 (0.00%)
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:487 - enter_long - PID:16148 - ENTRY LONG @ 25457.45, Qty: 2, Bar: 3717
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:503 - enter_long - PID:16148 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:28:39 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:16148 - ENTRY @ 25457.45 | Bar: 3717 | 2024-09-11 12:00:00 | Qty: 2 | Reason: Supertrend Flip + Filters
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:554 - exit_full - PID:16148 - FULL EXIT (TrailStop) @ 25457.45, Qty: 2, PnL: 0.00, Equity: 20985.84
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:570 - exit_full - PID:16148 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:28:39 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:16148 - EXIT @ 25457.45 | Bar: 3722 | 2024-09-12 08:00:00 | Qty: 2 | Reason: TrailStop | PnL: Rs0.00 (0.00%)
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:487 - enter_long - PID:16148 - ENTRY LONG @ 21670.76, Qty: 3, Bar: 5264
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:503 - enter_long - PID:16148 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:28:39 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:16148 - ENTRY @ 21670.76 | Bar: 5264 | 2025-05-27 08:00:00 | Qty: 3 | Reason: Supertrend Flip + Filters
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:554 - exit_full - PID:16148 - FULL EXIT (TrailStop) @ 21670.76, Qty: 3, PnL: 0.00, Equity: 20985.84
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:570 - exit_full - PID:16148 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:28:39 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:16148 - EXIT @ 21670.76 | Bar: 5267 | 2025-05-27 20:00:00 | Qty: 3 | Reason: TrailStop | PnL: Rs0.00 (0.00%)
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:487 - enter_long - PID:16148 - ENTRY LONG @ 19761.23, Qty: 3, Bar: 6082
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:503 - enter_long - PID:16148 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:28:39 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:16148 - ENTRY @ 19761.23 | Bar: 6082 | 2025-10-10 16:00:00 | Qty: 3 | Reason: Supertrend Flip + Filters
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:554 - exit_full - PID:16148 - FULL EXIT (TrailStop) @ 19681.52, Qty: 3, PnL: -239.14, Equity: 20746.82
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:570 - exit_full - PID:16148 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:28:39 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:16148 - EXIT @ 19681.52 | Bar: 6087 | 2025-10-11 12:00:00 | Qty: 3 | Reason: TrailStop | PnL: Rs-239.14 (-0.40%)
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:487 - enter_long - PID:16148 - ENTRY LONG @ 19686.76, Qty: 3, Bar: 6106
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:503 - enter_long - PID:16148 - Order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:28:39 - system - INFO - test_supertrend_backtest.py:45 - add_entry - PID:16148 - ENTRY @ 19686.76 | Bar: 6106 | 2025-10-14 16:00:00 | Qty: 3 | Reason: Supertrend Flip + Filters
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:554 - exit_full - PID:16148 - FULL EXIT (TrailStop) @ 19588.20, Qty: 3, PnL: -295.68, Equity: 20451.29
+2025-12-08 01:28:39 - system - INFO - supertrend_strategy.py:570 - exit_full - PID:16148 - Full exit order response: OrderResponse(status='error', order_id=None, message='unauthenticated', raw=None)
+2025-12-08 01:28:39 - system - INFO - test_supertrend_backtest.py:74 - add_exit - PID:16148 - EXIT @ 19588.20 | Bar: 6113 | 2025-10-15 20:00:00 | Qty: 3 | Reason: TrailStop | PnL: Rs-295.68 (-0.50%)
+2025-12-08 01:28:39 - system - INFO - test_supertrend_backtest.py:457 - run_backtest - PID:16148 - 
+====================================================================================================
+2025-12-08 01:28:39 - system - INFO - test_supertrend_backtest.py:458 - run_backtest - PID:16148 - BACKTEST COMPLETE
+2025-12-08 01:28:39 - system - INFO - test_supertrend_backtest.py:459 - run_backtest - PID:16148 - ====================================================================================================
+2025-12-08 01:28:39 - system - INFO - test_supertrend_backtest.py:211 - export_to_csv - PID:16148 - Trades exported to backtest_trades_4h.csv
